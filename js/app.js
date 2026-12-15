@@ -258,7 +258,7 @@ function tags(p){
 function cardHTML(p, opts={}){
   const inCmp = S.cmp.includes(p.id), fav = isFav(p.id);
   return `<div class="card ${opts.sel?'sel':''}" data-card="${p.id}">
-    <button class="cardmain" data-a="detail" data-id="${p.id}"><div class="ph"><span>${ic('cup',22)}</span>${opts.num?`<b class="no" aria-label="地圖編號 ${opts.num}">${opts.num}</b>`:''}</div>
+    <button class="cardmain" data-a="detail" data-id="${p.id}"><div class="ph" style="background-image:url('${p.photo}')"><i class="demoimg">示意</i>${opts.num?`<b class="no" aria-label="地圖編號 ${opts.num}">${opts.num}</b>`:''}</div>
     <div class="ci"><h3>${esc(p.name)}</h3>${opts.miss?`<span class="miss">不符合：${opts.miss}</span>`:''}
       <div class="meta">步行 ${walk(p)} 分鐘・${priceText(p)}・★${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div>
       <div class="status">${statusText(p)} ${busyHTML(p)}${isFull(p)?'<span class="note">・可看附近備案</span>':''}</div>${tags(p)}</div></button>
@@ -361,7 +361,7 @@ function homeHTML(){
       <div class="carousel" id="carousel" data-ov="sheet">${rs.slice(0,60).map((p,i) => cardHTML(p,{sel:p.id===sel,num:i+1})).join('')}</div></div>`;
   else if (S.view === 'compare') inner = `<div class="body" id="body">${ctx}${compareBody()}</div>`;
   else inner = `<div class="body" id="body">${ctx}${fbHTML()}${helloHTML()}<div class="list">${rs.slice(0, S.more||30).map((p,i) => cardHTML(p,{num:i+1})).join('')}</div>${rs.length > (S.more||30) ? `<div style="padding:0 16px"><button class="btn block" data-a="more">再顯示 30 間（共 ${rs.length} 間）</button></div>` : ''}
-      <div class="srcnote">店家資料：Cafe Nomad 社群；營業時間、評論數、座位人數為示意數據。地圖：© OpenFreeMap © OpenStreetMap 貢獻者</div><div style="height:70px"></div></div>`;
+      <div class="srcnote">店家資料：Cafe Nomad 社群；營業時間、評論數、座位人數為示意數據；店家照片為 Unsplash 示意照片，非本店實景。地圖：© OpenFreeMap © OpenStreetMap 貢獻者</div><div style="height:70px"></div></div>`;
   const bar = S.cmp.length && S.view !== 'compare' && !S.loading && rs.length
     ? `<div class="cmpbar ${S.view==='map'?'top':''}" role="region" aria-label="已選的比較清單"><button class="lst" data-a="cmplist">${I.cmp}已選 <b>${S.cmp.length}</b> 間・查看／移除</button><button class="btn small" data-a="view" data-v="compare">比較 →</button></div>` : '';
   return `<div class="topbar" id="topbar"><div class="bar"><button class="round" data-a="drawer" aria-label="開啟選單">${I.menu}</button>
@@ -419,7 +419,7 @@ function detailHTML(){
       <a class="extlink" href="${p.gmaps}" target="_blank" rel="noopener">${ic('map',18)}在 Google 地圖查看<small>照片、評論、電話</small></a></div>`;
   return `<div class="subtop"><button class="iconbtn" data-a="back" aria-label="返回">${I.back}</button><h2>${esc(p.name)}</h2>
     <button class="iconbtn" data-a="favq" data-id="${p.id}" aria-pressed="${fav}" aria-label="${fav?'已收藏':'收藏'}">${fav?I.heartf:I.heart}</button><button class="iconbtn" data-a="share1" aria-label="分享">${I.share}</button></div>
-  <div class="body" id="body"><div class="dwrap"><div class="hero">${ic('cup',44)}<a class="btn small" href="${p.gmaps}" target="_blank" rel="noopener">${ic('ext',14)}在 Google 地圖看照片</a></div><div>
+  <div class="body" id="body"><div class="dwrap"><div class="hero" style="background-image:linear-gradient(180deg,rgba(30,35,64,0) 45%,rgba(30,35,64,.55)),url('${p.photo}')"><i class="demoimg">示意照片，非本店實景</i><a class="btn small" href="${p.gmaps}" target="_blank" rel="noopener">${ic('ext',14)}在 Google 地圖看本店照片</a></div><div>
     <div class="dsec"><h1>${esc(p.name)}</h1>
       <div class="meta" style="margin-top:4px">${distText(p)}・步行 ${walk(p)} 分鐘・${priceText(p)}・★ ${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div><div class="note">${esc(p.addr)}</div>
       <div class="status" style="margin-top:6px">${statusText(p)} ${busyHTML(p)}</div>

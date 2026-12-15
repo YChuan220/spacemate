@@ -51,6 +51,7 @@ function toPlace(c, a){
     reviews: 5 + Math.floor(rnd(c.id,'n') * 300), revs, utags: tags,
     seats: cap, now, busy: now >= cap ? '客滿' : ratio >= .75 ? '人多' : ratio >= .4 ? '普通' : '人少', busyLive:false, liveSrc:'示意數據（隨機產生）',
     reserve:false, pending:{}, updated:'Cafe Nomad', source:'Cafe Nomad 社群資料',
+    photo:'assets/photos/p' + String(1 + hash(c.id+'ph') % 10).padStart(2,'0') + '.jpg',
     gmaps:'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.name + ' ' + c.addr)
   };
 }

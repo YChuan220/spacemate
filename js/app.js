@@ -508,7 +508,7 @@ function geoSearch(q){
   S.geo = {q, list:[], loading:true}; render(true);
   fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&accept-language=zh-TW&viewbox=121.28,25.30,122.01,24.67&bounded=1&q=' + encodeURIComponent(q))
     .then(r => r.json()).then(js => { if (!S.geo || S.geo.q !== q) return;
-      S.geo = {q, loading:false, list: js.map(g => ({name: g.name || g.display_name.split(',')[0], addr: g.display_name.split(',').slice(0,3).join(','), lat:+g.lat, lng:+g.lon}))};
+      S.geo = {q, loading:false, list: js.map(g => ({name: g.name || g.display_name.split(',')[0], addr: g.display_name.split(',').slice(0,3).join(','), lat:+g.lat, lng:+g.lon})).filter((g,i,arr) => arr.findIndex(x => x.name === g.name && x.addr === g.addr) === i)};
       S.hits = [...D.searchIndex(q).places, ...S.geo.list]; if (S.screen === 'search') render(true); })
     .catch(() => { S.geo = {q, loading:false, list:[]}; if (S.screen === 'search') render(true); });
 }
@@ -582,7 +582,7 @@ function sheetHTML(){
     const ps = S.sheet.ids.map(placeById);
     const ctxTime = S.filters.time && S.filters.time !== 'now' ? timeLabel(S.filters.time) : '';
     const where = ps[0].area.label === '目前位置' ? ps[0].area.sub : ps[0].area.label, cond = summary(S.filters);
-    const item = p => `<div class="sp"><b class="spn">${esc(p.name)}</b><div class="meta">步行 ${walk(p)} 分鐘・${priceText(p)}・★${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div><div class="meta">${limitText(p)}・${p.outlet!=='no'?'有插座':'無插座'}・${p.wifi?'有 Wi-Fi':'無 Wi-Fi'}・營業到 ${p.close}</div></div>`;
+    const item = p => `<div class="sp"><b class="spn">${esc(p.name)}</b><div class="meta">步行 ${walk(p)} 分鐘・${priceText(p)}・★${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div><div class="meta">${limitText(p)}・${p.outlet!=='no'?'有插座':'無插座'}・${p.wifi?'有 Wi-Fi':'無 Wi-Fi'}・營業到 ${p.close}（示意）</div></div>`;
     return wrap('分享', `<h3>分享給同伴</h3><div class="note">會開啟手機的分享選單（外部 App）</div>
       <div class="preview">${ps.length>1?`<div class="meta" style="margin-bottom:4px">${esc(where)}附近的 ${ps.length} 個候選</div>`:''}${ps.map(item).join('')}
         <div class="spx">${ctxTime?`<div>預計時間：${esc(ctxTime)}</div>`:''}${cond?`<div>符合條件：${esc(cond)}</div>`:''}<div>${ps.length>1?'一起看看要去哪間？點連結可以直接比較。':'點連結可以看詳細資訊和導航。'}</div><div>由 SpaceMate 分享</div></div></div>

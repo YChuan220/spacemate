@@ -19,6 +19,13 @@ const CAFE = window.CAFES.map(r => {
   return {id,name,lat,lng,addr,mrt,wifi,seat,quiet,tasty,cheap,music,sock,lim,url,ot,
     rating: sc.length ? Math.round(sc.reduce((a,b)=>a+b,0)/sc.length*10)/10 : null, nscore: sc.length};
 });
+/* 同名且相距 60 公尺內視為重複資料，只留評分資料較多的一筆 */
+{ const keep = new Map();
+  for (const c of CAFE){ const k = c.name.replace(/\s/g,'').toLowerCase(); const prev = keep.get(k) || [];
+    const dup = prev.find(x => meters([x.lat,x.lng],[c.lat,c.lng]) < 60);
+    if (!dup) prev.push(c); else if (c.nscore > dup.nscore) prev[prev.indexOf(dup)] = c;
+    keep.set(k, prev); }
+  const kept = new Set([...keep.values()].flat()); for (let i = CAFE.length-1; i >= 0; i--) if (!kept.has(CAFE[i])) CAFE.splice(i,1); }
 const BY_ID = new Map(CAFE.map(c => [c.id, c]));
 
 function toPlace(c, a){

@@ -61,8 +61,9 @@ function apply(o){
   markers.forEach(m => m.remove()); markers = [];
   const me = document.createElement('div'); me.className = 'mme'; me.innerHTML = `<i></i><b>${esc(o.meLabel || '你在這裡')}</b>`;
   markers.push(new maplibregl.Marker({element:me}).setLngLat([o.center[1], o.center[0]]).addTo(map));
+  me.setAttribute('aria-label', o.meLabel || '你在這裡'); me.removeAttribute('title');
   const list = (o.places || []).slice(0, 60);
-  list.forEach((p,i) => markers.push(new maplibregl.Marker({element:pinEl(p,i,o), anchor:'bottom'}).setLngLat([p.lng,p.lat]).addTo(map)));
+  list.forEach((p,i) => { const el = pinEl(p,i,o); markers.push(new maplibregl.Marker({element:el, anchor:'bottom'}).setLngLat([p.lng,p.lat]).addTo(map)); el.setAttribute('aria-label', p.name); el.removeAttribute('title'); });
   const src = map.getSource('route');
   if (src) src.setData({type:'FeatureCollection', features: o.route ? [{type:'Feature', geometry:{type:'LineString', coordinates:o.route}, properties:{}}] : []});
   const pts = [[o.center[1],o.center[0]], ...(o.dest || o.fitAll ? list : list.slice(0, 6)).map(p => [p.lng,p.lat]), ...(o.route || [])];

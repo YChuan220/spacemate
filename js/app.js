@@ -758,7 +758,7 @@ app.addEventListener('click', e => {
     case 'search': S.query=''; go('search'); break;
     case 'dd': S.dd = S.dd === k ? null : k; S.tdraft = (k === 'time' && S.dd && S.filters.time && S.filters.time !== 'now') ? tParse(S.filters.time) : null; log('開啟條件選單', FD[k].label); render(true); break;
     case 'savedd': S.dd = S.dd === 'saved' ? null : 'saved'; log('開啟常用條件'); render(true); break;
-    case 'tcustom': S.tdraft = S.tdraft || tParse(S.filters.time) || {d:0, from:Math.ceil((NOW_MIN+30)/30)*30, to:Math.ceil((NOW_MIN+30)/30)*30 + 120}; render(true); break;
+    case 'tcustom': { const f0 = Math.ceil((NOW_MIN+30)/30)*30; S.tdraft = S.tdraft || tParse(S.filters.time) || (f0 <= 1260 ? {d:0, from:Math.max(f0,360), to:Math.max(f0,360)+120} : {d:1, from:600, to:720}); render(true); break; }
     case 'tday': S.tdraft.d = +v; render(true); break;
     case 'tapply': { const td = S.tdraft; if (td.to <= td.from){ toast('結束時間要晚於開始時間喔', false); break; }
       const f = clone(S.filters); f.time = `d${td.d}-${td.from}-${td.to}`; S.dd = null; S.tdraft = null; setFilters(f, '設定條件：想去的時段'); break; }

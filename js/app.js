@@ -1,55 +1,14 @@
 {
 {
-/* ---------- data (fictional places for testing) ---------- */
-const NOW_LABEL = '今天 14:30';
-const NOW_MIN = 14*60+30;
-const AREAS = {
-  here: {
-    label: '目前位置', sub: '政大附近', origin: [200,170],
-    roads: { h1:{y:170,name:'指南路二段'}, h2:{y:88,name:'萬興街'}, v1:{x:118,name:'新光路一段'}, v2:{x:282,name:'秀明路一段'} },
-    river: '景美溪',
-    places: [
-      {id:'a1',name:'指南山咖啡',type:'咖啡廳',dist:350,price:[150,250],outlet:'yes',outletSeats:12,wifi:true,noise:'安靜',talk:false,call:false,limit:0,maxGroup:4,open:'09:00',close:'22:00',reserve:true,rating:4.5,reviews:128,updated:'2 天前',source:'店家提供',x:232,y:146,addr:'台北市文山區指南路二段 116 號',busy:'人少',photo:'2026/10',seats:28,food:'低消一杯飲料'},
-      {id:'a2',name:'萬興自習書房',type:'自習室',dist:600,price:[0,0],outlet:'some',outletSeats:20,wifi:true,noise:'非常安靜',talk:false,call:false,limit:0,maxGroup:1,open:'08:30',close:'21:00',reserve:false,rating:4.6,reviews:86,updated:'今天',source:'使用者回報',x:150,y:88,addr:'台北市文山區政大一街 52 號 2 樓',busy:'剩 9 位',busyLive:true,liveSrc:'自習室座位系統・1 分鐘前',photo:'2026/11',seats:40,food:'可自帶飲料，禁止吃東西'},
-      {id:'a3',name:'山腳共享空間',type:'共享空間',dist:900,price:[100,300],outlet:'yes',outletSeats:40,wifi:true,noise:'普通',talk:true,call:true,limit:0,maxGroup:8,open:'09:00',close:'23:00',reserve:true,rating:4.4,reviews:52,updated:'1 週前',source:'店家提供',x:282,y:96,addr:'台北市文山區秀明路一段 66 號',busy:'人少',photo:'2026/09',seats:60,food:'時段計費，飲料無限暢飲'},
-      {id:'a4',name:'新光路小日子咖啡',type:'咖啡廳',dist:1200,price:[120,200],outlet:'no',outletSeats:0,wifi:true,noise:'熱鬧',talk:true,call:true,limit:90,maxGroup:6,open:'11:00',close:'19:00',reserve:false,rating:4.2,reviews:203,updated:'3 週前',source:'使用者回報',x:70,y:236,addr:'台北市文山區新光路一段 28 號',busy:'人多',photo:'2025/03',seats:30,food:'低消一份餐點',pending:{hours:'11/25 有使用者回報實際 18:00 就打烊，我們正在確認'}},
-      {id:'a5',name:'路口書店咖啡',type:'書店咖啡',dist:450,price:[180,300],outlet:'yes',outletSeats:6,wifi:true,noise:'安靜',talk:false,call:false,limit:180,maxGroup:2,open:'10:00',close:'21:00',reserve:true,rating:4.3,reviews:74,updated:'5 天前',source:'店家提供',x:166,y:170,addr:'台北市文山區指南路二段 33 號',busy:'普通',photo:'2026/08',seats:16,food:'低消一杯飲料'},
-      {id:'a6',name:'貓窩讀書咖啡',type:'咖啡廳',dist:750,price:[150,250],outlet:'yes',outletSeats:8,wifi:false,noise:'安靜',talk:false,call:false,limit:0,maxGroup:4,open:'12:00',close:'24:00',reserve:true,rating:4.7,reviews:311,updated:'1 天前',source:'店家提供',x:118,y:130,addr:'台北市文山區政大二街 18 號',busy:'客滿',busyLive:true,liveSrc:'店家座位系統・2 分鐘前',photo:'2026/11',seats:22,food:'低消一杯飲料'},
-      {id:'a7',name:'晨光早午餐',type:'早午餐',dist:300,price:[200,350],outlet:'no',outletSeats:0,wifi:true,noise:'熱鬧',talk:true,call:false,limit:120,maxGroup:6,open:'08:00',close:'15:00',reserve:true,rating:4.1,reviews:95,updated:'2 週前',source:'使用者回報',x:214,y:196,addr:'台北市文山區政大三街 9 號',busy:'人多',photo:'2026/06',seats:36,food:'低消一份餐點'},
-      {id:'a8',name:'二樓自習咖啡',type:'咖啡廳',dist:1500,price:[100,180],outlet:'yes',outletSeats:24,wifi:true,noise:'非常安靜',talk:false,call:false,limit:0,maxGroup:2,open:'10:00',close:'22:00',reserve:false,rating:4.5,reviews:167,updated:'4 天前',source:'店家提供',x:348,y:60,addr:'台北市文山區萬壽路 120 號 2 樓',busy:'人少',photo:'2026/10',seats:44,food:'低消一杯飲料'}
-    ]
-  },
-  gongguan: {
-    label: '公館捷運站', sub: '搜尋地點', origin: [196,166],
-    roads: { h1:{y:166,name:'羅斯福路四段'}, h2:{y:84,name:'汀州路三段'}, v1:{x:112,name:'新生南路三段'}, v2:{x:290,name:'溫州街'} },
-    river: '新店溪',
-    places: [
-      {id:'b1',name:'汀州路自習室',type:'自習室',dist:400,price:[60,180],outlet:'yes',outletSeats:30,wifi:true,noise:'非常安靜',talk:false,call:false,limit:0,maxGroup:1,open:'08:00',close:'23:00',reserve:true,rating:4.6,reviews:142,updated:'今天',source:'店家提供',x:160,y:84,addr:'台北市中正區汀州路三段 210 號 3 樓',busy:'剩 6 位',busyLive:true,liveSrc:'自習室座位系統・1 分鐘前',photo:'2026/11',seats:80,food:'可自帶飲料'},
-      {id:'b2',name:'溫州街巷弄咖啡',type:'咖啡廳',dist:650,price:[160,260],outlet:'yes',outletSeats:10,wifi:true,noise:'普通',talk:true,call:false,limit:180,maxGroup:4,open:'10:00',close:'22:00',reserve:true,rating:4.4,reviews:188,updated:'3 天前',source:'店家提供',x:290,y:118,addr:'台北市大安區溫州街 58 號',busy:'普通',photo:'2026/10',seats:26,food:'低消一杯飲料'},
-      {id:'b3',name:'新生南路共享會議室',type:'共享空間',dist:900,price:[300,600],outlet:'yes',outletSeats:16,wifi:true,noise:'普通',talk:true,call:true,limit:0,maxGroup:8,open:'09:00',close:'22:00',reserve:true,rating:4.5,reviews:61,updated:'1 週前',source:'店家提供',x:112,y:112,addr:'台北市大安區新生南路三段 76 號 5 樓',busy:'人少',photo:'2026/09',seats:24,food:'包廂計費，可訂 4／8 人房'},
-      {id:'b4',name:'羅斯福路連鎖咖啡',type:'咖啡廳',dist:200,price:[0,180],outlet:'some',outletSeats:6,wifi:true,noise:'熱鬧',talk:true,call:true,limit:0,maxGroup:4,open:'07:00',close:'22:00',reserve:false,rating:3.9,reviews:420,updated:'1 天前',source:'使用者回報',x:226,y:166,addr:'台北市中正區羅斯福路四段 98 號',busy:'人多',photo:'2026/07',seats:50,food:'無低消，飲料約 90–180 元'},
-      {id:'b5',name:'水源市場二樓書房',type:'書店咖啡',dist:700,price:[150,250],outlet:'yes',outletSeats:8,wifi:false,noise:'安靜',talk:false,call:false,limit:0,maxGroup:2,open:'12:00',close:'20:00',reserve:false,rating:4.3,reviews:57,updated:'6 天前',source:'使用者回報',x:70,y:166,addr:'台北市中正區思源街 12 號 2 樓',busy:'人少',photo:'2024/12',seats:14,food:'低消一杯飲料'},
-      {id:'b6',name:'台大周邊早午餐',type:'早午餐',dist:500,price:[220,350],outlet:'no',outletSeats:0,wifi:true,noise:'熱鬧',talk:true,call:false,limit:90,maxGroup:6,open:'08:00',close:'16:00',reserve:true,rating:4.0,reviews:133,updated:'2 週前',source:'使用者回報',x:250,y:206,addr:'台北市大安區舟山路 6 號旁',busy:'人多',photo:'2026/05',seats:34,food:'低消一份餐點'}
-    ]
-  }
-};
-for (const a of Object.values(AREAS)) for (const p of a.places){
-  p.busyLive = !!p.busyLive; p.liveSrc = p.liveSrc || '依過去同時段人潮推估'; p.pending = p.pending || {};
-  p.phone = '02-29' + p.id.charCodeAt(1) + '0-' + (1000 + p.reviews);
-  p.access = p.type === '自習室' || p.type === '共享空間' ? '有電梯，入口無階梯' : (p.addr.includes('樓') ? '需走樓梯，無電梯' : '一樓，入口有一階');
-  const t = []; if (p.outlet==='yes') t.push(['插座夠用', 6+p.outletSeats%9]); if (p.noise.includes('安靜')) t.push(['很安靜', 4+p.reviews%7]); if (p.wifi) t.push(['Wi-Fi 穩定', 3+p.reviews%5]); if (p.talk) t.push(['適合討論', 5+p.reviews%6]); if (p.noise==='熱鬧') t.push(['有點吵', 2+p.reviews%4]);
-  p.utags = t;
-}
-/* real street geometry from OpenStreetMap (© OpenStreetMap contributors, ODbL); store locations are fictional points on real streets */
-for (const [k,a] of Object.entries(AREAS)){ const g = GEO[k]; a.origin = [0,0]; a.geo = g;
-  for (const p of a.places){ const q = g.places[p.id]; Object.assign(p, {x:q.x, y:q.y, dist:q.dist, route:q.route, steps:q.steps}); } }
-const AREAS0 = JSON.stringify(Object.fromEntries(Object.entries(AREAS).map(([k,a]) => [k, a.places])));
-const SUGGEST = [
-  {area:'gongguan',name:'公館捷運站',addr:'台北市中正區羅斯福路四段',keys:['公館','公','gong','羅斯福','汀州','水源']},
-  {area:'gongguan',name:'國立臺灣大學（正門）',addr:'台北市大安區羅斯福路四段 1 號',keys:['台大','臺大','台灣大學','臺灣大學','大學','溫州','新生']},
-  {area:'here',name:'國立政治大學',addr:'台北市文山區指南路二段 64 號',keys:['政大','政治大學','木柵','指南','萬興','大學','文山']}
-];
-const TYPES = ['咖啡廳','自習室','共享空間','書店咖啡','早午餐'];
+/* ---------- data: 真實店家（Cafe Nomad）＋示意欄位，見 js/data.js ---------- */
+const D = window.SMDATA;
+const _now = new Date();
+const NOW_MIN = _now.getHours()*60 + _now.getMinutes();
+const NOW_LABEL = `今天 ${String(_now.getHours()).padStart(2,'0')}:${String(_now.getMinutes()).padStart(2,'0')}`;
+const AREAS = {};
+function setArea(key, label, sub, lat, lng){ AREAS[key] = D.makeArea(key, label, sub, lat, lng); return AREAS[key]; }
+setArea('here', '目前位置', '政大附近（預設）', D.DEFAULT_CENTER.lat, D.DEFAULT_CENTER.lng);
+const TYPES = ['咖啡廳'];
 const SCENES = [
   {k:'study',t:'安靜讀書',ic:'book',f:{env:['quiet'],limit:'none'}},
   {k:'laptop',t:'長時間用筆電',ic:'laptop',f:{equip:['outlet','wifi'],limit:'none'}},
@@ -61,15 +20,15 @@ const SCENES = [
 const FD = {
   equip:{label:'基礎設施',multi:true,opts:[['outlet','插座','plug'],['wifi','Wi-Fi','wifi']]},
   env:{label:'環境',multi:true,hint:'「安靜」和可討論／可通話只能擇一',opts:[['quiet','安靜','quiet'],['talk','可以討論','chat'],['call','可以通話','video']]},
-  limit:{label:'停留時間',opts:[['none','不限時','clock'],['2h','可待 2 小時以上','clock']]},
+  limit:{label:'停留時間',opts:[['none','不限時','clock']]},
   group:{label:'同行人數',opts:[[1,'1 人','user'],[4,'2–4 人','people'],[5,'5 人以上','people']]},
   walk:{label:'步行範圍',opts:[[5,'步行 5 分鐘內'],[10,'步行 10 分鐘內'],[15,'步行 15 分鐘內']]},
   type:{label:'場所類型',multi:true,opts:TYPES.map(t=>[t,t])},
-  price:{label:'低消',hint:'店家規定每人最少要消費的金額',opts:[['free','無低消'],[150,'150 元以下'],[300,'300 元以下'],[500,'500 元以下']]},
+  price:{label:'價位',hint:'依 Cafe Nomad 社群「便宜程度」評分換算',opts:[[1,'$ 平價'],[2,'$$ 以內'],[3,'$$$ 以內']]},
   time:{label:'想去的時段',opts:[['now','現在營業中']]},
-  reviews:{label:'評論數',opts:[[50,'50 則以上'],[100,'100 則以上'],[200,'200 則以上']]}
+  reviews:{label:'評論數',hint:'評論數為示意數據',opts:[[50,'50 則以上'],[100,'100 則以上'],[200,'200 則以上']]}
 };
-const MAIN_KEYS = ['equip','env','limit','group'], MORE_KEYS = ['walk','type','price','time','reviews'];
+const MAIN_KEYS = ['equip','env','limit','group'], MORE_KEYS = ['walk','price','time','reviews'];
 const blank = () => ({equip:[],env:[],limit:null,group:null,walk:null,type:[],price:null,time:null,reviews:null});
 function normF(f){ const g = {...blank(), ...JSON.parse(JSON.stringify(f||{}))}; if (!Array.isArray(g.env)) g.env = g.env ? [g.env] : []; return g; }
 const DAYS = ['今天','明天','後天'];
@@ -78,23 +37,22 @@ function tParse(v){ if (!v || v === 'now') return null; if (v[0] === 't'){ const
 function timeLabel(v){ if (v === 'now') return '現在營業中'; const t = tParse(v); return t ? `${DAYS[t.d]} ${hm(t.from)}${t.to>t.from?'–'+hm(t.to):''}` : ''; }
 const toMin = s => { const [h,m] = s.split(':').map(Number); return h*60+m; };
 const openAt = (p, min) => min >= toMin(p.open) && min < (p.close === '24:00' ? 1440 : toMin(p.close));
-const avgPrice = p => p.price[1] === 0 ? 0 : Math.round((p.price[0]+p.price[1])/2);
+const avgPrice = p => p.lvl || 9;
 const walk = p => Math.max(2, Math.round(p.dist/75));
 function match(p, f){
   if (f.walk && walk(p) > f.walk) return false;
-  if (f.price === 'free' && p.price[0] !== 0) return false;
-  if (typeof f.price === 'number' && p.price[0] > f.price) return false;
+  if (typeof f.price === 'number' && (!p.lvl || p.lvl > f.price)) return false;
   if (f.time === 'now' && !openAt(p, NOW_MIN)) return false;
   const tr = tParse(f.time); if (tr && (!openAt(p, tr.from) || toMin(p.close) < tr.to)) return false;
-  if (f.equip.includes('outlet') && p.outlet === 'no') return false;
-  if (f.equip.includes('wifi') && !p.wifi) return false;
+  if (f.equip.includes('outlet') && !(p.outlet === 'yes' || p.outlet === 'some')) return false;
+  if (f.equip.includes('wifi') && p.wifi !== true) return false;
   const env = f.env || [];
   if (env.includes('quiet') && !p.noise.includes('安靜')) return false;
   if (env.includes('talk') && !p.talk) return false;
   if (env.includes('call') && !p.call) return false;
   if (f.reviews && p.reviews < f.reviews) return false;
   if (f.limit === 'none' && p.limit !== 0) return false;
-  if (f.limit === '2h' && p.limit !== 0 && p.limit < 120) return false;
+  if (f.limit === '2h' && p.limit !== 0) return false;
   if (f.group && p.maxGroup < f.group) return false;
   if (f.type.length && !f.type.includes(p.type)) return false;
   return true;
@@ -107,59 +65,61 @@ function summary(f){
 }
 const sameF = (a,b) => JSON.stringify(normF(a)) === JSON.stringify(normF(b));
 const clone = o => JSON.parse(JSON.stringify(o));
-const priceText = p => p.price[1] === 0 ? '免費' : p.price[0] === 0 ? '無低消' : `低消\u00a0${p.price[0]}\u00a0元`;
-const avgText = p => p.price[1] === 0 ? '免費' : `約 ${avgPrice(p)} 元`;
+const priceText = p => p.lvl ? '$'.repeat(p.lvl) : '價位未知';
+const avgText = p => priceText(p);
 const distText = p => p.dist >= 1000 ? (p.dist/1000).toFixed(1)+' km' : p.dist+' m';
-const limitText = p => p.limit === 0 ? '不限時' : (p.limit % 60 === 0 ? `限時 ${p.limit/60} 小時` : `限時 ${p.limit} 分鐘`);
+const limitText = p => p.limit === 0 ? '不限時' : p.limit === -1 ? '看情況限時' : p.limit === null ? '限時未知' : '有限時';
+const outletText = p => ({yes:'插座多', some:'部分座位有', no:'沒有', unk:'未知'})[p.outlet];
+const wifiText = p => p.wifi === true ? '有' : p.wifi === false ? '不穩或沒有' : '未知';
+const ratingText = p => p.rating ? p.rating.toFixed(1) : '—';
+const DEMO = '<span class="demo">示意</span>';
 const groupText = p => p.maxGroup <= 1 ? '僅限個人' : `最多 ${p.maxGroup} 人同桌`;
 const isFull = p => p.busy === '客滿';
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function statusText(p){
-  if (openAt(p, NOW_MIN)) return `<b>營業中</b>・至 ${p.close}`;
-  return `<b>休息中</b>・${toMin(p.open) > NOW_MIN ? '今天 '+p.open : '明天 '+p.open} 開門`;
+  if (openAt(p, NOW_MIN)) return `<b>營業中</b>・至 ${p.close}${DEMO}`;
+  return `<b>休息中</b>・${toMin(p.open) > NOW_MIN ? '今天 '+p.open : '明天 '+p.open} 開門${DEMO}`;
 }
-const busyHTML = p => `<span class="busy ${p.busyLive?'live':''}">${p.busyLive?'即時':'推估'}・${p.busy}</span>`;
+const busyHTML = p => `<span class="busy">示意・${p.busy}</span>`;
 
 /* ---------- storage + state ---------- */
 const store = {get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }, del(k){ try{ localStorage.removeItem(k); }catch(e){} }};
-const KEYS = ['sm3-last','sm3-saved','sm3-onboarded','sm3-folders','sm3-records'];
+const KEYS = ['sm4-last','sm4-saved','sm4-onboarded','sm4-folders','sm4-records'];
 let S;
 function reset(){
-  const f = JSON.parse(AREAS0); for (const k in f) AREAS[k].places = f[k];
-  AREAS.gongguan.label = '公館捷運站';
   S = {screen:'home',tab:'home',area:'here',filters:blank(),view:'list',cmpOut:[],dd:null,sortKey:'dist',selPin:null,cmp:[],cmpRows:null,detailId:null,dtab:'equip',navStep:-1,query:'',sheet:null,drawer:false,loading:false,history:[],scene:null,
-    last:store.get('sm3-last'), saved:(store.get('sm3-saved')||[]).map(x => ({...x, f:normF(x.f)})), locOK:!!store.get('sm3-onboarded'), onboarded:!!store.get('sm3-onboarded'),
-    folders:store.get('sm3-folders')||[{name:'讀書常去',ids:['a2'],notes:{a2:'二樓靠窗那排插座最多'}},{name:'小組討論',ids:['b3'],notes:{}}],
-    records:store.get('sm3-records')||{search:[{name:'圖書館備考',area:'here',filters:{...blank(),env:['quiet'],limit:'none',type:['自習室']},when:'11/24'},{name:'公館・小組討論',area:'gongguan',filters:{...blank(),env:['talk'],group:4},when:'11/20'}],seen:[{id:'a6',when:'11/22'},{id:'b2',when:'11/20'}]},
+    last:store.get('sm4-last'), saved:(store.get('sm4-saved')||[]).map(x => ({...x, f:normF(x.f)})), locOK:!!store.get('sm4-onboarded'), onboarded:!!store.get('sm4-onboarded'),
+    folders:store.get('sm4-folders')||[{name:'讀書常去',ids:[],notes:{}},{name:'小組討論',ids:[],notes:{}}],
+    records:store.get('sm4-records')||{search:[],seen:[]},
     visited:null,fbDone:[],fbPick:[],folderIdx:null,rtab:'search',lastKeys:[]};
   if (!S.onboarded) S.sheet = {type:'onboard'};
 }
-const ROWS = [['dist','距離'],['price','低消'],['avg','平均消費'],['outlet','插座'],['wifi','Wi-Fi'],['seat','座位狀況'],['noise','安靜程度'],['talk','討論／通話'],['limit','停留時間'],['group','人數'],['hours','營業時間'],['reserve','訂位'],['rating','評價'],['updated','資料更新']];
+const ROWS = [['dist','距離'],['price','價位'],['outlet','插座'],['wifi','Wi-Fi'],['seat','座位狀況'],['noise','安靜程度'],['talk','討論／通話'],['limit','停留時間'],['group','人數'],['hours','營業時間'],['reserve','訂位'],['rating','評價'],['updated','資料更新']];
 const curArea = () => AREAS[S.area];
-const rawById = id => Object.values(AREAS).flatMap(a => a.places).find(p => p.id === id);
-const placeById = id => { for (const a of Object.values(AREAS)){ const p = a.places.find(p => p.id === id); if (p) return {...p, area:a}; } return null; };
+const rawById = id => { const p = curArea().places.find(p => p.id === id); if (p) return p; const c = D.BY_ID.get(id); return c ? D.toPlace(c, curArea()) : null; };
+const placeById = id => { const p = rawById(id); return p ? {...p, area:curArea()} : null; };
 function results(){
   if (S.area === 'here' && !S.locOK) return [];
   const rs = curArea().places.filter(p => match(p, S.filters)).map(p => ({...p, area:curArea()}));
   return sortList(rs);
 }
-const SORTS = [['dist','距離：近到遠','依距離'],['open','營業中優先','營業中優先'],['price','低消：低到高','低消低到高'],['price-d','低消：高到低','低消高到低'],['rating','評價：高到低','評價高到低'],['rating-a','評價：低到高','評價低到高'],['reviews','評論數：多到少','評論多到少']];
+const SORTS = [['dist','距離：近到遠','依距離'],['open','營業中優先','營業中優先'],['price','價位：低到高','價位低到高'],['price-d','價位：高到低','價位高到低'],['rating','評價：高到低','評價高到低'],['rating-a','評價：低到高','評價低到高'],['reviews','評論數：多到少','評論多到少']];
 function sortList(rs){
-  const k = S.sortKey, pr = (a,b) => (a.price[0]-b.price[0]) || (avgPrice(a)-avgPrice(b));
-  const f = {price:pr, 'price-d':(a,b)=>pr(b,a), rating:(a,b)=>b.rating-a.rating, 'rating-a':(a,b)=>a.rating-b.rating, reviews:(a,b)=>b.reviews-a.reviews,
+  const k = S.sortKey, pr = (a,b) => avgPrice(a)-avgPrice(b);
+  const f = {price:pr, 'price-d':(a,b)=>pr(b,a), rating:(a,b)=>(b.rating||0)-(a.rating||0), 'rating-a':(a,b)=>(a.rating||9)-(b.rating||9), reviews:(a,b)=>b.reviews-a.reviews,
     open:(a,b)=>((openAt(b,NOW_MIN)&&!isFull(b)) - (openAt(a,NOW_MIN)&&!isFull(a)))}[k];
   return rs.sort((a,b) => (f ? f(a,b) : 0) || a.dist-b.dist);
 }
-function saveLast(){ if (activeCount(S.filters)){ S.last = {filters:clone(S.filters), area:S.area}; store.set('sm3-last', S.last); } }
+function saveLast(){ if (activeCount(S.filters)){ S.last = {filters:clone(S.filters), area:S.area}; store.set('sm4-last', S.last); } }
 const favFolderOf = id => S.folders.findIndex(f => f.ids.includes(id));
 const isFav = id => favFolderOf(id) >= 0;
 function addRecord(){
   const name = (S.area==='here'?'':curArea().label+'・') + (summary(S.filters) || '附近全部場所');
   const list = S.records.search.filter(r => r.name !== name);
-  S.records.search = [{name, area:S.area, filters:clone(S.filters), when:'今天'}, ...list].slice(0,8);
-  store.set('sm3-records', S.records);
+  const a = curArea(); S.records.search = [{name, area:S.area, center:{label:a.label, sub:a.sub, lat:a.lat, lng:a.lng}, filters:clone(S.filters), when:'今天'}, ...list].slice(0,8);
+  store.set('sm4-records', S.records);
 }
-function addSeen(id){ S.records.seen = [{id, when:'今天'}, ...S.records.seen.filter(x => x.id !== id)].slice(0,10); store.set('sm3-records', S.records); }
+function addSeen(id){ S.records.seen = [{id, when:'今天'}, ...S.records.seen.filter(x => x.id !== id)].slice(0,10); store.set('sm4-records', S.records); }
 
 /* ---------- logging for usability tests ---------- */
 const T = {task:null, start:null, running:false, log:[]};
@@ -241,49 +201,64 @@ Object.assign(I, {
 const ic = (k, sz=14) => I[k].replace('<svg', `<svg width="${sz}" height="${sz}" aria-hidden="true"`);
 
 /* ---------- map ---------- */
+const ROUTES = {};
+const BEAR = ['北','東北','東','東南','南','西南','西','西北'];
+function bearing(a, p){ const y = (p.lng - a.lng) * Math.cos(a.lat*Math.PI/180), x = p.lat - a.lat; return BEAR[Math.round(((Math.atan2(y,x)*180/Math.PI)+360)%360/45)%8]; }
 function routeFor(p){
-  const steps = p.steps.map((st,i) => i === p.steps.length-1 ? {icon:'flag', text:`抵達${p.name}，目的地就在前方`} : {...st, text: st.text.replace(/(轉)進入(\S+?橋)/, '$1上$2')});
-  if ((p.area||curArea()) === AREAS.gongguan) steps[0] = {...steps[0], text: steps[0].text.replace('從目前位置出發','從公館捷運站出發')};
-  return {pts:p.route, steps};
+  const a = p.area || curArea(), key = a.lat.toFixed(5)+','+a.lng.toFixed(5)+'>'+p.id;
+  const start = S.area === 'here' ? '目前位置' : a.label;
+  if (ROUTES[key]) return ROUTES[key];
+  return {coords:[[a.lng,a.lat],[p.lng,p.lat]], approx:true, key, steps:[{icon:'walk', text:`從${start}出發，往${bearing(a,p)}方步行約 ${p.dist} 公尺`}, {icon:'flag', text:`抵達${p.name}，目的地就在前方`}]};
 }
+const TURN = {'left':['left','左轉'],'right':['right','右轉'],'sharp left':['left','向左急轉'],'sharp right':['right','向右急轉'],'slight left':['left','靠左'],'slight right':['right','靠右'],'straight':['straight','直走'],'uturn':['straight','迴轉']};
+function fetchRoute(p){
+  const r = routeFor(p); if (!r.approx || r.loading) return; r.loading = true;
+  const a = p.area || curArea(), start = S.area === 'here' ? '目前位置' : a.label;
+  fetch(`https://routing.openstreetmap.de/routed-foot/route/v1/driving/${a.lng},${a.lat};${p.lng},${p.lat}?overview=full&geometries=geojson&steps=true`)
+    .then(res => res.json()).then(j => {
+      const rt = j.routes && j.routes[0]; if (!rt) return;
+      const steps = [];
+      for (const st of rt.legs[0].steps){
+        const m = st.maneuver, d = Math.round(st.distance), nm = st.name ? st.name.split(';')[0] : '';
+        if (m.type === 'depart') steps.push({icon:'walk', text:`從${start}出發，沿${nm||'道路'}步行 ${d} 公尺`});
+        else if (m.type === 'arrive') steps.push({icon:'flag', text:`抵達${p.name}，目的地就在前方`});
+        else if (d < 8 && steps.length) continue;
+        else { const t = TURN[m.modifier] || ['straight','繼續']; steps.push({icon:t[0], text:`${t[1]}${nm?'進入'+nm:''}，步行 ${d} 公尺`}); }
+      }
+      ROUTES[r.key] = {coords:rt.geometry.coordinates, steps, key:r.key, meters:Math.round(rt.distance)};
+      if (S.screen === 'nav' && S.detailId === p.id) render(true);
+    }).catch(() => { r.loading = false; });
+}
+const MAPQ = {};
 function mapSVG(opts={}){
-  const a = opts.area || curArea(); const g = a.geo;
-  const list = opts.places || [];
-  const fitPts = [[0,0], ...list.map(p=>[p.x,p.y]), ...(opts.route||[])];
-  const ns = 'vector-effect="non-scaling-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-  let s = `<svg class="map" viewBox="-800 -800 1600 1600" preserveAspectRatio="xMidYMid meet" data-fit='${JSON.stringify(fitPts)}' role="img" aria-label="${esc(a.label==='目前位置'?'政大附近':a.label)}周邊地圖">`;
-  s += `<rect x="-6000" y="-6000" width="12000" height="12000" fill="#EEF1FA"/>`;
-  s += `<path d="${g.roads.path}" ${ns} stroke="#DCE1F1" stroke-width="1"/>`;
-  s += `<path d="${g.roads.svc}" ${ns} stroke="#fff" stroke-width="1.6"/>`;
-  s += `<path d="${g.roads.minor}" ${ns} stroke="#D3D9EE" stroke-width="4.2"/><path d="${g.roads.minor}" ${ns} stroke="#fff" stroke-width="2.8"/>`;
-  s += `<path d="${g.roads.mid}" ${ns} stroke="#C3CBEA" stroke-width="6.5"/><path d="${g.roads.mid}" ${ns} stroke="#fff" stroke-width="5"/>`;
-  s += `<path d="${g.roads.major}" ${ns} stroke="#A5BAF7" stroke-width="8.5"/><path d="${g.roads.major}" ${ns} stroke="#fff" stroke-width="7"/>`;
-  s += g.labels.map(([x,y,ang,nm,cls]) => `<g data-s="${x},${y},${ang}" class="rlab rl-${cls}"><text x="0" y="3.5" font-size="${cls==='minor'?10:11}" text-anchor="middle" fill="#5B6286" stroke="#EEF1FA" stroke-width="3" paint-order="stroke" font-weight="500">${esc(nm)}</text></g>`).join('');
-  if (opts.route){ const pts = opts.route.map(p=>p.join(',')).join(' '); s += `<polyline points="${pts}" ${ns} stroke="#39457A" stroke-width="6"/><polyline points="${pts}" ${ns} stroke="#F6D881" stroke-width="1.8" stroke-dasharray="1 6"/>`; }
-  const meLabel = a === AREAS.gongguan ? esc(a.label) : (S.area==='here' ? '你在這裡' : '政大正門');
-  s += `<g data-s="0,0,0"><circle r="15" fill="#596DBD" opacity=".18"/><circle r="7" fill="#596DBD" stroke="#fff" stroke-width="2.5"/><text y="24" font-size="11" fill="#39457A" text-anchor="middle" font-weight="700" stroke="#EEF1FA" stroke-width="3" paint-order="stroke">${meLabel}</text></g>`;
-  list.forEach((p,i) => {
-    const sel = opts.sel === p.id; const r = sel ? 13 : 10;
-    s += `<g class="pinbtn" data-a="pin" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}" data-s="${p.x},${p.y},0">`;
-    s += `<path d="M0 0 l-${r*0.62} -${r*1.05} a${r} ${r} 0 1 1 ${r*1.24} 0 Z" transform="translate(0,-2)" fill="${sel?'#39457A':'#596DBD'}" stroke="#fff" stroke-width="1.5"/>`;
-    s += `<text x="0" y="${-r*1.55}" font-size="${sel?11:9}" font-weight="700" fill="#fff" text-anchor="middle">${opts.dest ? '' : i+1}</text>`;
-    if (sel || opts.dest) s += `<rect x="-52" y="${-r*2.9-18}" width="104" height="19" rx="9.5" fill="#fff" stroke="#A5BAF7"/><text x="0" y="${-r*2.9-4.5}" font-size="10" fill="#39457A" text-anchor="middle" font-weight="700">${esc(p.name)}</text>`;
-    s += `</g>`;
-  });
-  return s + '</svg><span class="osm">© OpenStreetMap 貢獻者</span>';
+  const a = opts.area || curArea();
+  const k = 'm' + Math.random().toString(36).slice(2,8);
+  MAPQ[k] = {center:[a.lat,a.lng], meLabel: S.area==='here' ? '你在這裡' : a.label, places:(opts.places||[]), sel:opts.sel, dest:opts.dest, route:opts.route};
+  return `<div class="mlhost" data-mk="${k}"></div>`;
+}
+function mountMaps(){
+  const host = app.querySelector('.mlhost'); if (!host) return;
+  const o = MAPQ[host.dataset.mk]; for (const k in MAPQ) delete MAPQ[k];
+  const wrap = host.parentElement, scope = wrap.parentElement, wr = wrap.getBoundingClientRect();
+  let top = 0, bottom = 0;
+  scope.querySelectorAll(':scope > [data-ov]').forEach(el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+    if (el.dataset.ov === 'top') top = Math.max(top, r.bottom - wr.top); else bottom = Math.max(bottom, wr.bottom - r.top); });
+  o.pad = {top: top + 56, bottom: bottom + 24, left: 36, right: 36};
+  MapView.mount(host, o);
 }
 
 /* ---------- pieces ---------- */
 const app = document.getElementById('app');
 function tags(p){
-  return `<div class="tags"><span class="tag ${p.outlet==='no'?'no':''}">${ic('plug',12)}${p.outlet==='some'?'部分插座':'插座'}</span><span class="tag ${p.wifi?'':'no'}">${ic('wifi',12)}Wi-Fi</span><span class="tag">${ic(p.noise==='熱鬧'?'loud':'quiet',12)}${p.noise}</span><span class="tag">${ic('clock',12)}${limitText(p)}</span><span class="tag">${ic('people',12)}${p.maxGroup<=1?'個人':'≤'+p.maxGroup+' 人'}</span></div>`;
+  const t = (on, icn, txt) => `<span class="tag ${on?'':'no'}">${ic(icn,12)}${txt}</span>`;
+  return `<div class="tags">${t(p.outlet==='yes'||p.outlet==='some','plug', p.outlet==='unk'?'插座？':p.outlet==='some'?'部分插座':'插座')}${t(p.wifi===true,'wifi', p.wifi===null?'Wi-Fi？':'Wi-Fi')}${p.noise!=='未知'?t(true, p.noise==='熱鬧'?'loud':'quiet', p.noise):''}${p.limit!==null?t(true,'clock',limitText(p)):''}</div>`;
 }
 function cardHTML(p, opts={}){
   const inCmp = S.cmp.includes(p.id), fav = isFav(p.id);
   return `<div class="card ${opts.sel?'sel':''}" data-card="${p.id}">
-    <button class="cardmain" data-a="detail" data-id="${p.id}"><div class="ph"><span>照片</span>${opts.num?`<b class="no" aria-label="地圖編號 ${opts.num}">${opts.num}</b>`:''}</div>
+    <button class="cardmain" data-a="detail" data-id="${p.id}"><div class="ph"><span>${ic('cup',22)}</span>${opts.num?`<b class="no" aria-label="地圖編號 ${opts.num}">${opts.num}</b>`:''}</div>
     <div class="ci"><h3>${esc(p.name)}</h3>${opts.miss?`<span class="miss">不符合：${opts.miss}</span>`:''}
-      <div class="meta">${p.type}・步行 ${walk(p)} 分鐘・${priceText(p)}・★${p.rating.toFixed(1)}</div>
+      <div class="meta">步行 ${walk(p)} 分鐘・${priceText(p)}・★${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div>
       <div class="status">${statusText(p)} ${busyHTML(p)}${isFull(p)?'<span class="note">・可看附近備案</span>':''}</div>${tags(p)}</div></button>
     ${opts.noacts?'':`<div class="cardacts"><button class="cact ${fav?'on':''}" data-a="favq" data-id="${p.id}" aria-pressed="${fav}" aria-label="${fav?'已收藏':'收藏'}${esc(p.name)}">${fav?I.heartf:I.heart}</button>
       <button class="cact ${inCmp?'on':''}" data-a="cmptoggle" data-id="${p.id}" aria-pressed="${inCmp}" aria-label="${inCmp?'移出比較':'加入比較'}">${inCmp?I.check:I.cmp}<span>比較</span></button>
@@ -318,7 +293,7 @@ function locBanner(){
   return `<div class="banner"><div class="hd"><span class="mibo">覓寶</span><span>還沒取得你的定位權限，暫時無法搜尋附近場所。<br>你可以開啟定位，或手動輸入地點喔！</span></div>
     <div style="display:flex;gap:8px"><button class="btn small primary" data-a="locallow">開啟定位</button><button class="btn small" data-a="search">手動輸入地點</button></div></div>`;
 }
-const CHIP_ORDER = [['walk','步行範圍'],['time','營業時間'],['equip:outlet','插座','plug'],['limit','停留時間'],['price','低消'],['equip:wifi','Wi-Fi','wifi'],['env','環境'],['group','人數'],['type','場所類型'],['reviews','評論數']];
+const CHIP_ORDER = [['walk','步行範圍'],['time','營業時間'],['equip:outlet','插座','plug'],['limit','停留時間'],['price','價位'],['equip:wifi','Wi-Fi','wifi'],['env','環境'],['group','人數'],['reviews','評論數']];
 function chipText(k, lab){
   const f = S.filters, F = FD[k];
   if (!isSet(f,k)) return lab;
@@ -362,7 +337,7 @@ function ddHTML(){
     <div class="ddfoot"><span>目前符合 <b>${results().length}</b> 間・選了立即生效</span><button class="btn small primary" data-a="ddclose">完成</button></div></div>`;
 }
 function cmpIds(){
-  const base = S.cmp.length ? S.cmp.filter(id => placeById(id)) : results().map(p => p.id);
+  const base = S.cmp.length ? S.cmp.filter(id => placeById(id)) : results().slice(0, 10).map(p => p.id);
   return base.filter(id => !S.cmpOut.includes(id));
 }
 function homeHTML(){
@@ -375,14 +350,15 @@ function homeHTML(){
   if (S.loading) inner = `<div class="body" id="body">${loadingHTML()}</div>`;
   else if (S.area==='here' && !S.locOK) inner = `<div class="body" id="body">${locBanner()}</div>`;
   else if (!rs.length) inner = `<div class="body" id="body">${ctx}${emptyHTML()}</div>`;
-  else if (S.view === 'map') inner = `<div class="mapview" id="mapview"><div class="mapwrap">${mapSVG({places:rs, sel})}</div>
-      <div class="carousel" id="carousel" data-ov="sheet">${rs.map((p,i) => cardHTML(p,{sel:p.id===sel,num:i+1})).join('')}</div></div>`;
+  else if (S.view === 'map') inner = `<div class="mapview" id="mapview"><div class="mapwrap">${mapSVG({places:rs.slice(0,60), sel})}</div>
+      <div class="carousel" id="carousel" data-ov="sheet">${rs.slice(0,60).map((p,i) => cardHTML(p,{sel:p.id===sel,num:i+1})).join('')}</div></div>`;
   else if (S.view === 'compare') inner = `<div class="body" id="body">${ctx}${compareBody()}</div>`;
-  else inner = `<div class="body" id="body">${ctx}${fbHTML()}${helloHTML()}<div class="list">${rs.map((p,i) => cardHTML(p,{num:i+1})).join('')}</div><div style="height:70px"></div></div>`;
+  else inner = `<div class="body" id="body">${ctx}${fbHTML()}${helloHTML()}<div class="list">${rs.slice(0, S.more||30).map((p,i) => cardHTML(p,{num:i+1})).join('')}</div>${rs.length > (S.more||30) ? `<div style="padding:0 16px"><button class="btn block" data-a="more">再顯示 30 間（共 ${rs.length} 間）</button></div>` : ''}
+      <div class="srcnote">店家資料：Cafe Nomad 社群；營業時間、評論數、座位人數為示意數據。地圖：© OpenFreeMap © OpenStreetMap 貢獻者</div><div style="height:70px"></div></div>`;
   const bar = S.cmp.length && S.view !== 'compare' && !S.loading && rs.length
     ? `<div class="cmpbar ${S.view==='map'?'top':''}" role="region" aria-label="已選的比較清單"><button class="lst" data-a="cmplist">${I.cmp}已選 <b>${S.cmp.length}</b> 間・查看／移除</button><button class="btn small" data-a="view" data-v="compare">比較 →</button></div>` : '';
   return `<div class="topbar" id="topbar"><div class="bar"><button class="round" data-a="drawer" aria-label="開啟選單">${I.menu}</button>
-      <button class="search" data-a="search">${I.search}${S.area==='here' ? `<b>${S.locOK?'目前位置・政大附近':'尚未定位'}</b><span class="sep">｜</span><span>搜尋地點、店名</span>` : `<b>${esc(a.label)}</b><span class="sep">｜</span><span>換地點</span>`}</button></div>
+      <button class="search" data-a="search">${I.search}${S.area==='here' ? `<b>${S.locOK?'目前位置・'+esc(AREAS.here.sub):'尚未定位'}</b><span class="sep">｜</span><span>搜尋地點、店名</span>` : `<b>${esc(a.label)}</b><span class="sep">｜</span><span>換地點</span>`}</button></div>
       ${quickChips()}</div>
     <div class="reshead" id="reshead"><span class="n">符合 <b>${rs.length}</b> 間・<button class="sortbtn" data-a="sortdd">${sortName}${I.down}</button></span>
       <div class="seg" role="tablist" aria-label="顯示方式">${[['map','地圖'],['list','清單'],['compare','比較']].map(([k,t]) => `<button role="tab" aria-selected="${S.view===k}" class="${S.view===k?'on':''}" data-a="view" data-v="${k}">${t}${k==='compare'&&S.cmp.length?`（${S.cmp.length}）`:''}</button>`).join('')}</div></div>
@@ -393,10 +369,10 @@ function tabsHTML(){
   return `<nav class="tabs" aria-label="主要導覽">${[['home','主頁',I.map],['fav','收藏',I.heart]].map(([k,t,icn]) => `<button class="${S.tab===k?'on':''}" data-a="tab" data-v="${k}" aria-current="${S.tab===k?'page':'false'}">${icn}<span>${t}</span></button>`).join('')}</nav>`;
 }
 function altsFor(p){
-  const key = q => (q.outlet!=='no') + q.wifi*1 + (q.limit===0) + (q.talk===p.talk) + ((q.noise==='熱鬧')===(p.noise==='熱鬧'));
+  const key = q => (q.outlet==='yes'||q.outlet==='some') + (q.wifi===true) + (q.limit===0) + (q.talk===p.talk) + ((q.noise==='熱鬧')===(p.noise==='熱鬧'));
   return p.area.places.filter(q => q.id!==p.id && openAt(q,NOW_MIN) && !isFull(q)).map(q => ({q, sc:key(q)})).sort((a,b) => b.sc-a.sc || a.q.dist-b.q.dist).slice(0,3).map(x => ({...x.q, area:p.area}));
 }
-const PEND = {hours:'營業時間',price:'低消',outlet:'插座',wifi:'Wi-Fi',limit:'停留時間',seat:'座位',photo:'照片',other:'其他'};
+const PEND = {hours:'營業時間',price:'價位',outlet:'插座',wifi:'Wi-Fi',limit:'停留時間',seat:'座位',photo:'照片',other:'其他'};
 function detailHTML(){
   const p = placeById(S.detailId); if (!p) return homeHTML();
   const fav = isFav(p.id);
@@ -406,64 +382,62 @@ function detailHTML(){
   const unavailable = isFull(p) || !openAt(p, NOW_MIN);
   const alts = altsFor(p);
   const busyWarn = p.reserve && (p.busy==='人多' || p.busy==='普通');
+  const sc = (k, lab) => p.scores[k] ? `<div class="row"><dt>${lab}</dt><dd><span class="sbar"><i style="width:${p.scores[k]*20}%"></i></span>${p.scores[k].toFixed(1)}</dd></div>` : '';
   let tab = '';
   if (S.dtab === 'equip') tab = `<div class="dsec"><h3>能不能做事</h3><div class="keygrid">
-      ${cell('plug','插座',p.outlet==='yes'?`有・約 ${p.outletSeats} 位`:p.outlet==='some'?`部分・約 ${p.outletSeats} 位`:'沒有',p.outlet==='no','outlet')}
-      ${cell('wifi','Wi-Fi',p.wifi?'有，免費':'沒有',!p.wifi,'wifi')}
-      ${cell('seat','座位狀況',`${p.busy}・共 ${p.seats} 位`,false,'seat')}
+      ${cell('plug','插座',outletText(p),p.outlet==='no')}
+      ${cell('wifi','Wi-Fi',wifiText(p),p.wifi===false)}
+      ${cell('seat','座位狀況',`${p.busy}・${p.now}/${p.seats} 人 ${DEMO}`,false)}
       ${cell(p.noise==='熱鬧'?'loud':'quiet','安靜程度',p.noise,false)}
-      ${cell('chat','討論／通話',p.talk?(p.call?'可討論、可通話':'可討論'):'請勿交談',!p.talk)}
-      ${cell('clock','停留時間',limitText(p),false,'limit')}</div>${['outlet','wifi','seat','limit'].map(pnote).join('')}
-      <div class="note" style="margin-top:8px">${p.busyLive?'座位狀況為即時資料：'+p.liveSrc:'座位狀況為推估：'+p.liveSrc}</div></div>
-    <div class="dsec"><h3>座位配置</h3><div class="photos">${['靠窗長桌','中間座位','沙發區'].map(t=>`<figure><div class="ph"><span>${t}</span></div></figure>`).join('')}</div><div class="note" style="margin-top:6px">${groupText(p)}</div></div>`;
+      ${cell('chat','討論／通話',p.talk?'可以':'不適合',!p.talk)}
+      ${cell('clock','停留時間',limitText(p),p.limit!==0&&p.limit!==null)}</div>
+      <div class="note" style="margin-top:8px">插座、Wi-Fi、安靜程度、停留時間來自 Cafe Nomad 社群資料。座位人數為示意數據；可容納超過 20 人才標示「可討論／通話」。</div></div>
+    <div class="dsec"><h3>Cafe Nomad 社群評分</h3>${p.rating ? `<dl class="rows">${sc('wifi','Wi-Fi 穩定')}${sc('quiet','安靜程度')}${sc('seat','通常有位')}${sc('tasty','咖啡好喝')}${sc('cheap','價格便宜')}${sc('music','裝潢音樂')}</dl>` : '<div class="note">這間店還沒有社群評分。</div>'}</div>`;
   if (S.dtab === 'basic') tab = `<div class="dsec"><dl class="rows">
-      <div class="row"><dt>低消</dt><dd>${p.price[1]===0?'免費，不需消費':p.price[0]===0?'無低消':`每人 ${p.price[0]} 元`}${pend('price')}${pnote('price')}</dd></div>
-      <div class="row"><dt>平均消費</dt><dd>${avgText(p)}<div class="note">依使用者回報估算</div></dd></div>
-      <div class="row"><dt>營業時間</dt><dd>每日 ${p.open}–${p.close}${pend('hours')}${pnote('hours')}</dd></div>
-      <div class="row"><dt>消費規定</dt><dd>${esc(p.food)}</dd></div>
-      <div class="row"><dt>訂位規定</dt><dd>${p.reserve?'可線上訂位或電話預約':'不接受訂位，現場候位'}${p.reserve?`<div style="margin-top:8px"><button class="btn small" data-a="reserve">${ic('cal',16)}訂位</button></div>`:''}</dd></div>
+      <div class="row"><dt>價位</dt><dd>${priceText(p)}<div class="note">依社群「便宜程度」評分換算</div></dd></div>
+      <div class="row"><dt>營業時間</dt><dd>每日 ${p.open}–${p.close} ${DEMO}${p.ot?`<div class="note">店家公告：${esc(p.ot)}</div>`:''}<div class="note">營業時間為示意，出發前請以店家公告為準。</div></dd></div>
+      <div class="row"><dt>交通</dt><dd>${esc(p.trans||'—')}</dd></div>
+      <div class="row"><dt>訂位</dt><dd>請洽店家</dd></div>
     </dl></div>`;
-  if (S.dtab === 'review') tab = `<div class="dsec"><h3>評價與標籤</h3><div style="font-size:15px;margin-bottom:8px"><b>★ ${p.rating.toFixed(1)}</b>・${p.reviews} 則評價</div>
-      <div class="utags">${p.utags.map(([t,n]) => `<span>${t} ${n}</span>`).join('')}</div><div class="note" style="margin-top:6px">標籤來自去過的使用者回饋。</div></div>
-    <div class="dsec"><h3>近期實拍</h3><div class="photos">${[[p.photo,p.source],['2026/11','使用者上傳'],['2026/09','使用者上傳']].map(([d,s]) => `<figure><div class="ph"><span>照片</span></div><figcaption>${d}・${s}</figcaption></figure>`).join('')}</div></div>
-    <div class="dsec"><h3>資料可信度</h3><dl class="rows"><div class="row"><dt>最後更新</dt><dd><b>${p.updated}</b></dd></div><div class="row"><dt>資料來源</dt><dd>${p.source}</dd></div>
-      <div class="row"><dt>待確認</dt><dd>${Object.keys(p.pending).length ? Object.entries(p.pending).map(([k,v]) => `${PEND[k]}：${esc(v)}`).join('<br>') : '目前沒有'}</dd></div></dl></div>`;
+  if (S.dtab === 'review') tab = `<div class="dsec"><h3>評價</h3><div style="font-size:15px;margin-bottom:8px"><b>★ ${ratingText(p)}</b>（Cafe Nomad 社群評分）・${p.reviews} 則評論 ${DEMO}</div>
+      ${p.utags.length?`<div class="utags">${p.utags.map(t => `<span>${t}</span>`).join('')}</div><div class="note" style="margin-top:6px">標籤依社群資料產生。</div>`:''}
+      <div class="revs">${p.revs.map(r => `<div class="rev"><span class="mibo sm">${ic('user',14)}</span><p>${esc(r)}</p>${DEMO}</div>`).join('')}</div>
+      <div class="note">以上為示意評論，不是這間店的真實評論。</div>
+      <a class="btn block" style="margin-top:10px" href="${p.gmaps}" target="_blank" rel="noopener">${ic('ext',16)}在 Google 地圖看照片與真實評論</a></div>`;
   if (S.dtab === 'go') tab = `<div class="dsec"><h3>地址與地圖</h3><div style="font-size:14px;margin-bottom:8px">${esc(p.addr)}・${distText(p)}・步行約 ${walk(p)} 分鐘</div>
-      <div class="minimap">${mapSVG({area:p.area, places:[p], sel:p.id, dest:true, fit:false})}</div>
+      <div class="minimap"><div class="mapwrap">${mapSVG({area:p.area, places:[p], sel:p.id, dest:true})}</div></div>
       <div style="margin-top:10px"><button class="btn block primary" data-a="nav">${ic('walk',18)}查看步行路線</button></div></div>
-    <div class="dsec"><h3>聯絡方式</h3>
-      <button class="extlink" data-a="ext" data-v="撥打電話 ${p.phone}">${ic('phone',18)}${p.phone}<small>撥打電話（外部）</small></button>
-      <button class="extlink" data-a="ext" data-v="LINE 官方帳號">${ic('chat',18)}LINE 官方帳號<small>開啟 LINE（外部）</small></button>
-      <button class="extlink" data-a="ext" data-v="店家官網">${ic('globe',18)}官方網站<small>開啟瀏覽器（外部）</small></button></div>
-    <div class="dsec"><h3>無障礙資訊</h3><div style="display:flex;gap:8px;align-items:center;font-size:14px">${ic('access',18)}${p.access}</div></div>`;
+    <div class="dsec"><h3>聯絡與連結</h3>
+      ${p.url?`<a class="extlink" href="${esc(p.url)}" target="_blank" rel="noopener">${ic('globe',18)}店家網站／粉絲專頁<small>開啟新分頁</small></a>`:''}
+      <a class="extlink" href="${p.gmaps}" target="_blank" rel="noopener">${ic('map',18)}在 Google 地圖查看<small>照片、評論、電話</small></a></div>`;
   return `<div class="subtop"><button class="iconbtn" data-a="back" aria-label="返回">${I.back}</button><h2>${esc(p.name)}</h2>
     <button class="iconbtn" data-a="favq" data-id="${p.id}" aria-pressed="${fav}" aria-label="${fav?'已收藏':'收藏'}">${fav?I.heartf:I.heart}</button><button class="iconbtn" data-a="share1" aria-label="分享">${I.share}</button></div>
-  <div class="body" id="body"><div class="dwrap"><div class="hero"><span>店內環境照片</span><em>1 / 6・拍攝於 ${p.photo}・${p.source}</em></div><div>
+  <div class="body" id="body"><div class="dwrap"><div class="hero">${ic('cup',44)}<a class="btn small" href="${p.gmaps}" target="_blank" rel="noopener">${ic('ext',14)}在 Google 地圖看照片</a></div><div>
     <div class="dsec"><h1>${esc(p.name)}</h1>
-      <div class="meta" style="margin-top:4px">${p.type}・${distText(p)}・步行 ${walk(p)} 分鐘・★ ${p.rating.toFixed(1)}（${p.reviews}）</div>
+      <div class="meta" style="margin-top:4px">${distText(p)}・步行 ${walk(p)} 分鐘・${priceText(p)}・★ ${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div><div class="note">${esc(p.addr)}</div>
       <div class="status" style="margin-top:6px">${statusText(p)} ${busyHTML(p)}</div>
-      <div class="note">資料更新於 ${p.updated}・來源：${p.source}${Object.keys(p.pending).length?'・<b>部分資料待確認</b>':''}</div>
+      <div class="note">資料來源：Cafe Nomad 社群${Object.keys(p.pending).length?'・<b>部分資料待確認</b>':''}</div>
       ${unavailable ? `<div class="alert"><span class="ex">!</span><span>${isFull(p)?'目前客滿':'現在休息中'}。附近還有 ${alts.length} 間條件相近、現在能去的地方。</span><button class="btn small" data-a="jumpalts">看備案</button></div>`
         : busyWarn ? `<div class="alert"><span class="ex">!</span><span>這間店這個時段容易客滿，可以先訂位喔！</span><button class="btn small" data-a="reserve">訂位</button></div>` : ''}
     </div>
     <div class="dtabs" role="tablist" aria-label="場所資訊">${[['equip','設備與環境'],['basic','基本資訊'],['review','評價與照片'],['go','交通與聯絡']].map(([k,t]) => `<button role="tab" aria-selected="${S.dtab===k}" class="${S.dtab===k?'on':''}" data-a="dtab" data-v="${k}">${t}</button>`).join('')}</div>
     ${tab}
     <div class="dsec" id="alts"><h3>${unavailable?'客滿時的備案：附近條件相近':'鄰近推薦：附近條件相近'}</h3>
-      ${alts.map(q => `<button class="altrow" data-a="detail" data-id="${q.id}"><span><b>${esc(q.name)}</b><small>步行 ${walk(q)} 分鐘・${q.outlet!=='no'?'有插座':'無插座'}・${q.wifi?'Wi-Fi':'無 Wi-Fi'}・${limitText(q)}・${q.busy}</small></span>${I.back.replace('<svg','<svg class="go"')}</button>`).join('')}</div>
+      ${alts.map(q => `<button class="altrow" data-a="detail" data-id="${q.id}"><span><b>${esc(q.name)}</b><small>步行 ${walk(q)} 分鐘・插座 ${outletText(q)}・Wi-Fi ${wifiText(q)}・${limitText(q)}</small></span>${I.back.replace('<svg','<svg class="go"')}</button>`).join('')}</div>
     <div class="dsec"><button class="btn block" data-a="report">${ic('flagr',18)}回報錯誤、歇業或分享體驗</button></div>
   </div></div></div>
   <div class="dock">${p.reserve?`<button class="btn grow" data-a="reserve">${ic('cal',18)}訂位</button>`:''}<button class="btn primary grow" data-a="nav">${ic('walk',18)}導航</button></div>`;
 }
 function navScreenHTML(){
-  const p = placeById(S.detailId); const r = routeFor(p);
+  const p = placeById(S.detailId); const r = routeFor(p); fetchRoute(p);
   const going = S.navStep >= 0;
   const st = r.steps[Math.min(S.navStep, r.steps.length-1)] || r.steps[0];
   const arrived = going && S.navStep >= r.steps.length-1;
   const busyWarn = p.reserve && (p.busy==='人多' || p.busy==='普通');
   return `<div class="subtop"><button class="iconbtn" data-a="navexit" aria-label="返回">${I.back}</button><h2>前往 ${esc(p.name)}</h2></div>
-  <div class="area"><div class="mapwrap">${mapSVG({area:p.area,places:[p],sel:p.id,dest:true,route:r.pts})}</div>
+  <div class="area"><div class="mapwrap">${mapSVG({area:p.area,places:[p],sel:p.id,dest:true,route:r.coords})}</div>
     ${going ? `<div class="stepcard" data-ov="top">${I[st.icon]}<div><div style="font-size:12px;opacity:.75">${arrived?'已抵達':'第 '+(S.navStep+1)+' 步 / 共 '+r.steps.length+' 步'}</div><div class="big">${esc(st.text)}</div></div></div>`
-      : `<div class="navtop" data-ov="top">${ic('walk',28)}<div><div class="big">步行 ${walk(p)} 分鐘</div><div class="meta">${distText(p)}・預計 ${eta(walk(p))} 抵達</div></div></div>`}
+      : `<div class="navtop" data-ov="top">${ic('walk',28)}<div><div class="big">步行 ${walk(p)} 分鐘</div><div class="meta">${r.meters?(r.meters>=1000?(r.meters/1000).toFixed(1)+' km':r.meters+' m'):'約 '+distText(p)}・預計 ${eta(walk(p))} 抵達${r.approx?'・路線規劃中':''}</div></div></div>`}
     <div class="navsheet" data-ov="sheet"><div class="grab"></div>
       ${p.reserve && !going ? `<div class="alert" style="margin:0 0 12px"><span class="ex">!</span><span>${busyWarn?'這間店這個時段容易客滿，可以先訂位喔！':'這間店開放訂位，出發前可以先訂位。'}</span><button class="btn small" data-a="reserve">訂位</button></div>`:''}
       <div style="font-weight:700">路線指示</div>
@@ -479,28 +453,27 @@ function compareBody(){
   sortList(ps);
   const rows = (S.cmpRows || ROWS.map(r=>r[0])).map(k => ROWS.find(r=>r[0]===k));
   const best = {};
-  if (ps.length > 1){ best.dist = ps.reduce((a,b)=>a.dist<=b.dist?a:b).id; best.price = ps.reduce((a,b)=>a.price[0]<=b.price[0]?a:b).id; best.rating = ps.reduce((a,b)=>a.rating>=b.rating?a:b).id; }
+  if (ps.length > 1){ best.dist = ps.reduce((a,b)=>a.dist<=b.dist?a:b).id; best.price = ps.reduce((a,b)=>avgPrice(a)<=avgPrice(b)?a:b).id; best.rating = ps.reduce((a,b)=>(a.rating||0)>=(b.rating||0)?a:b).id; }
   const bestTag = {dist:'最近',price:'最低',rating:'最高'};
   const val = (k,p) => {
     const b = best[k]===p.id ? `<span class="best">${bestTag[k]}</span>` : '';
     switch(k){
       case 'dist': return `步行 ${walk(p)} 分鐘${b}`;
-      case 'price': return `${p.price[1]===0?'免費':p.price[0]===0?'無低消':p.price[0]+' 元'}${b}`;
-      case 'avg': return avgText(p);
-      case 'outlet': return p.outlet==='yes'?`有・約 ${p.outletSeats} 位`:p.outlet==='some'?'部分座位':'<span class="dash">沒有</span>';
-      case 'wifi': return p.wifi?'有':'<span class="dash">沒有</span>';
+      case 'price': return `${priceText(p)}${b}`;
+      case 'outlet': return p.outlet==='no'||p.outlet==='unk' ? `<span class="dash">${outletText(p)}</span>` : outletText(p);
+      case 'wifi': return p.wifi===true ? '有' : `<span class="dash">${wifiText(p)}</span>`;
       case 'seat': return busyHTML(p);
       case 'noise': return p.noise;
       case 'talk': return p.talk?(p.call?'可討論、可通話':'可討論'):'<span class="dash">請勿交談</span>';
       case 'limit': return limitText(p);
       case 'group': return p.maxGroup<=1?'僅限個人':'最多 '+p.maxGroup+' 人';
-      case 'hours': return `${p.open}–${p.close}<div class="note">${openAt(p,NOW_MIN)?'營業中':'休息中'}</div>`;
-      case 'reserve': return p.reserve?'可訂位':'<span class="dash">不可</span>';
-      case 'rating': return `★ ${p.rating.toFixed(1)}${b}`;
-      case 'updated': return `${p.updated}${Object.keys(p.pending).length?'<span class="pend">待確認</span>':''}`;
+      case 'hours': return `${p.open}–${p.close}${DEMO}<div class="note">${openAt(p,NOW_MIN)?'營業中':'休息中'}</div>`;
+      case 'reserve': return '請洽店家';
+      case 'rating': return `★ ${ratingText(p)}${b}`;
+      case 'updated': return 'Cafe Nomad';
     }
   };
-  const mode = S.cmp.length ? `比較你選的 <b>${S.cmp.length}</b> 間` : `比較目前全部 <b>${results().length}</b> 間結果`;
+  const mode = S.cmp.length ? `比較你選的 <b>${S.cmp.length}</b> 間` : `比較目前排序的前 <b>${Math.min(10, results().length)}</b> 間（共 ${results().length} 間）`;
   const out = S.cmpOut.length ? `<span>已移除 ${S.cmpOut.length} 間</span><button class="btn small" data-a="cmprestore">全部加回</button>` : '';
   const src = `<div class="cmpsrc"><span>${mode}・剩 <b>${ps.length}</b> 間</span>${out}${S.cmp.length?`<button class="btn small" data-a="cmpclearsel">改比較全部結果</button>`:''}</div>`;
   const area = curArea();
@@ -516,15 +489,28 @@ function compareBody(){
 }
 function searchHTML(){
   const q = S.query.trim();
-  const hits = q ? SUGGEST.filter(s => s.keys.some(k => q.includes(k) || k.includes(q)) || s.name.includes(q)) : [];
-  const item = s => `<button class="lrow" data-a="pickloc" data-i="${SUGGEST.indexOf(s)}"><span class="ic">${I.pin}</span><span>${esc(s.name)}<small>${esc(s.addr)}</small></span></button>`;
+  const {places, cafes} = D.searchIndex(q);
+  S.hits = places;
+  const item = (s,i) => `<button class="lrow" data-a="pickloc" data-i="${i}"><span class="ic">${I.pin}</span><span>${esc(s.name)}<small>${s.addr ? esc(s.addr) : '以此為中心找附近咖啡廳'}</small></span></button>`;
+  const cafe = c => `<button class="lrow" data-a="pickcafe" data-id="${c.id}"><span class="ic">${I.cup}</span><span>${esc(c.name)}<small>${esc(c.addr)}</small></span></button>`;
   let body;
-  if (!q) body = `<div class="sugg"><h4>最近搜尋的地點</h4>${item(SUGGEST[2])}<h4>附近熱門地點</h4>${item(SUGGEST[0])}${item(SUGGEST[1])}</div>`;
-  else if (hits.length) body = `<div class="sugg"><h4>地點</h4>${hits.map(item).join('')}</div>`;
-  else body = `<div class="empty"><span class="mibo">覓寶</span><p>找不到這個地址耶！<br>試試確認地址，或改用附近地標搜尋吧！</p></div>`;
+  if (!q){ S.hits = D.LANDMARKS.slice(0,4); body = `<div class="sugg"><h4>熱門地點</h4>${S.hits.map(item).join('')}</div>`; }
+  else if (places.length || cafes.length || S.geo) body = `<div class="sugg">${places.length?`<h4>地點</h4>${places.map(item).join('')}`:''}${cafes.length?`<h4>咖啡廳</h4>${cafes.map(cafe).join('')}`:''}
+      ${S.geo && S.geo.q === q ? (S.geo.list.length ? `<h4>地址搜尋結果</h4>${S.geo.list.map((g,i) => item(g, places.length + i)).join('')}` : S.geo.loading ? '<div class="note" style="padding:12px 16px">搜尋中……</div>' : '') : `<button class="lrow" data-a="geosearch"><span class="ic">${I.search}</span><span>搜尋地址「${esc(q)}」<small>OpenStreetMap Nominatim</small></span></button>`}</div>`;
+  else body = `<div class="sugg"><button class="lrow" data-a="geosearch"><span class="ic">${I.search}</span><span>搜尋地址「${esc(q)}」<small>OpenStreetMap Nominatim</small></span></button></div>`;
+  if (q && S.geo && S.geo.q === q && !S.geo.loading && !S.geo.list.length && !places.length && !cafes.length)
+    body = `<div class="empty"><span class="mibo">覓寶</span><p>找不到這個地址耶！<br>試試確認地址，或改用附近地標搜尋吧！</p></div>`;
   return `<div class="subtop"><button class="iconbtn" data-a="back" aria-label="返回">${I.back}</button>
-    <label class="sbox">${I.search}<input id="q" type="search" placeholder="輸入地址、地標、店名或關鍵字" value="${esc(S.query)}" autocomplete="off" enterkeyhint="search" aria-label="搜尋地點"></label></div>
+    <label class="sbox">${I.search}<input id="q" type="search" placeholder="輸入地址、地標、捷運站或店名" value="${esc(S.query)}" autocomplete="off" enterkeyhint="search" aria-label="搜尋地點"></label></div>
     <div class="body" id="body">${body}</div>`;
+}
+function geoSearch(q){
+  S.geo = {q, list:[], loading:true}; render(true);
+  fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=tw&accept-language=zh-TW&viewbox=121.28,25.30,122.01,24.67&bounded=1&q=' + encodeURIComponent(q))
+    .then(r => r.json()).then(js => { if (!S.geo || S.geo.q !== q) return;
+      S.geo = {q, loading:false, list: js.map(g => ({name: g.name || g.display_name.split(',')[0], addr: g.display_name.split(',').slice(0,3).join(','), lat:+g.lat, lng:+g.lon}))};
+      S.hits = [...D.searchIndex(q).places, ...S.geo.list]; if (S.screen === 'search') render(true); })
+    .catch(() => { S.geo = {q, loading:false, list:[]}; if (S.screen === 'search') render(true); });
 }
 function favHTML(){
   return `<div class="subtop"><h2 style="padding-left:12px">個人收藏</h2></div><div class="body" id="body">
@@ -596,7 +582,7 @@ function sheetHTML(){
     const ps = S.sheet.ids.map(placeById);
     const ctxTime = S.filters.time && S.filters.time !== 'now' ? timeLabel(S.filters.time) : '';
     const where = ps[0].area.label === '目前位置' ? ps[0].area.sub : ps[0].area.label, cond = summary(S.filters);
-    const item = p => `<div class="sp"><b class="spn">${esc(p.name)}</b><div class="meta">${p.type}・步行 ${walk(p)} 分鐘・${priceText(p)}・★${p.rating.toFixed(1)}</div><div class="meta">${limitText(p)}・${p.outlet!=='no'?'有插座':'無插座'}・${p.wifi?'有 Wi-Fi':'無 Wi-Fi'}・營業到 ${p.close}</div></div>`;
+    const item = p => `<div class="sp"><b class="spn">${esc(p.name)}</b><div class="meta">步行 ${walk(p)} 分鐘・${priceText(p)}・★${ratingText(p)}${p.mrt?'・'+esc(p.mrt):''}</div><div class="meta">${limitText(p)}・${p.outlet!=='no'?'有插座':'無插座'}・${p.wifi?'有 Wi-Fi':'無 Wi-Fi'}・營業到 ${p.close}</div></div>`;
     return wrap('分享', `<h3>分享給同伴</h3><div class="note">會開啟手機的分享選單（外部 App）</div>
       <div class="preview">${ps.length>1?`<div class="meta" style="margin-bottom:4px">${esc(where)}附近的 ${ps.length} 個候選</div>`:''}${ps.map(item).join('')}
         <div class="spx">${ctxTime?`<div>預計時間：${esc(ctxTime)}</div>`:''}${cond?`<div>符合條件：${esc(cond)}</div>`:''}<div>${ps.length>1?'一起看看要去哪間？點連結可以直接比較。':'點連結可以看詳細資訊和導航。'}</div><div>由 SpaceMate 分享</div></div></div>
@@ -655,6 +641,14 @@ function toast(msg, mibo=true){
 }
 
 /* ---------- render ---------- */
+function locate(){
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(pos => {
+    const {latitude:lat, longitude:lng} = pos.coords, B = (window.SPACEMATE_CONFIG||{}).BOUNDS;
+    if (B && (lat < B.south || lat > B.north || lng < B.west || lng > B.east)){ toast('你目前不在雙北，先以政大為中心幫你找～'); return; }
+    setArea('here', '目前位置', '你的位置', lat, lng); log('取得定位'); if (S.area === 'here') render(true);
+  }, () => toast('沒有取得定位，先以政大為中心幫你找～'), {enableHighAccuracy:true, timeout:8000, maximumAge:60000});
+}
 function render(keep){
   const prev = app.querySelector('#sbody, #body'); const st = keep && prev ? prev.scrollTop : 0;
   const ct = app.querySelector('#ctable'); const cx = keep && ct ? ct.scrollLeft : 0;
@@ -680,7 +674,7 @@ function render(keep){
   const ncb = app.querySelector('.chipbar'); if (ncb) ncb.scrollLeft = cbx;
   const dd = document.getElementById('dd'); if (dd){ const anchor = S.dd === 'sort' ? app.querySelector('#reshead') : app.querySelector('#topbar'); const r = anchor.getBoundingClientRect(), ar = app.getBoundingClientRect(); dd.style.top = (r.bottom - ar.top + 6) + 'px'; }
   if (S.screen === 'search'){ const q = document.getElementById('q'); if (q){ q.focus(); q.setSelectionRange(q.value.length,q.value.length); } }
-  fitMaps(); bindGrab();
+  mountMaps(); bindGrab();
   const car = document.getElementById('carousel'); if (car){ const c = car.querySelector('.card.sel'); if (c) car.scrollLeft = c.offsetLeft - 16; bindCarousel(car); }
 }
 function fitMaps(){
@@ -707,12 +701,12 @@ function fitMaps(){
     const osm = wrap.querySelector('.osm'); if (osm){ osm.style.top = (top + 4) + 'px'; osm.style.right = (right + 6) + 'px'; }
   });
 }
-addEventListener('resize', fitMaps);
+
 function bindCarousel(car){
   let t; car.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
     const cards = [...car.querySelectorAll('.card')]; if (!cards.length) return; const mid = car.scrollLeft + car.clientWidth/2;
     const c = cards.reduce((b,c) => Math.abs(c.offsetLeft + c.offsetWidth/2 - mid) < Math.abs(b.offsetLeft + b.offsetWidth/2 - mid) ? c : b, cards[0]);
-    const id = c.dataset.card; if (id && id !== S.selPin){ S.selPin = id; const wrap = app.querySelector('#mapview .mapwrap'); wrap.innerHTML = mapSVG({places:results(), sel:id}); cards.forEach(x => x.classList.toggle('sel', x === c)); fitMaps(); }
+    const id = c.dataset.card; if (id && id !== S.selPin){ S.selPin = id; MapView.select(id); cards.forEach(x => x.classList.toggle('sel', x === c)); }
   }, 140); });
 }
 function bindGrab(){
@@ -780,7 +774,7 @@ app.addEventListener('click', e => {
       setFilters(f, '切換常用條件'); break; }
     case 'clearall': setFilters(blank(), '清除全部條件'); break;
     case 'undo': { const f = clone(S.filters); const kk = S.lastKeys.pop(); if (kk) f[kk] = FD[kk].multi ? [] : null; setFilters(f, '取消最後一個條件'); break; }
-    case 'savef': { const name = summary(S.filters); if (!S.saved.some(x => x.name === name)){ S.saved = [...S.saved, {name, f:clone(S.filters)}]; store.set('sm3-saved', S.saved); } log('存成常用篩選', name); render(true); toast('儲存成功！之後從條件列最前面的「常用」就能一鍵套用～'); break; }
+    case 'savef': { const name = summary(S.filters); if (!S.saved.some(x => x.name === name)){ S.saved = [...S.saved, {name, f:clone(S.filters)}]; store.set('sm4-saved', S.saved); } log('存成常用篩選', name); render(true); toast('儲存成功！之後從條件列最前面的「常用」就能一鍵套用～'); break; }
     case 'sheetclose': if (S.sheet && S.sheet.type==='onboard') break; log('關閉面板', S.sheet && S.sheet.type); S.sheet = null; render(true); break;
     case 'scene': { const sc = SCENES.find(x=>x.k===v); setFilters(sc.f, '選擇情境：' + sc.t); break; }
     case 'uselast': setFilters(S.last.filters, '接續上次條件'); break;
@@ -810,13 +804,13 @@ app.addEventListener('click', e => {
     case 'dtab': S.dtab = v; log('詳情分頁', t.textContent); render(true); break;
     case 'jumpalts': { const el = document.getElementById('alts'); if (el) el.scrollIntoView({block:'start', behavior:'smooth'}); log('看客滿備案'); break; }
     case 'back': back(); break;
-    case 'favq': { const fi = favFolderOf(id); if (fi >= 0){ S.folders[fi].ids = S.folders[fi].ids.filter(x=>x!==id); store.set('sm3-folders', S.folders); log('取消收藏', placeById(id).name); render(true); toast('已取消收藏', false); } else { S.sheet = {type:'favpick', id}; render(true); } break; }
-    case 'favto': { const f = S.folders[+t.dataset.i]; f.ids.push(S.sheet.id); store.set('sm3-folders', S.folders); log('收藏', `${placeById(S.sheet.id).name}→${f.name}`); S.sheet = null; render(true); toast('收藏成功！這個好地方已經幫你收好啦，下次想來隨時都能找到！'); break; }
-    case 'favnew': { const nm = (document.getElementById('newfolder').value || '').trim(); if (!nm){ document.getElementById('newfolder').focus(); break; } S.folders.push({name:nm, ids:[S.sheet.id], notes:{}}); store.set('sm3-folders', S.folders); log('建立分類並收藏', nm); S.sheet = null; render(true); toast('收藏成功！這個好地方已經幫你收好啦，下次想來隨時都能找到！'); break; }
+    case 'favq': { const fi = favFolderOf(id); if (fi >= 0){ S.folders[fi].ids = S.folders[fi].ids.filter(x=>x!==id); store.set('sm4-folders', S.folders); log('取消收藏', placeById(id).name); render(true); toast('已取消收藏', false); } else { S.sheet = {type:'favpick', id}; render(true); } break; }
+    case 'favto': { const f = S.folders[+t.dataset.i]; f.ids.push(S.sheet.id); store.set('sm4-folders', S.folders); log('收藏', `${placeById(S.sheet.id).name}→${f.name}`); S.sheet = null; render(true); toast('收藏成功！這個好地方已經幫你收好啦，下次想來隨時都能找到！'); break; }
+    case 'favnew': { const nm = (document.getElementById('newfolder').value || '').trim(); if (!nm){ document.getElementById('newfolder').focus(); break; } S.folders.push({name:nm, ids:[S.sheet.id], notes:{}}); store.set('sm4-folders', S.folders); log('建立分類並收藏', nm); S.sheet = null; render(true); toast('收藏成功！這個好地方已經幫你收好啦，下次想來隨時都能找到！'); break; }
     case 'newfolder': S.sheet = {type:'newfolder'}; render(true); break;
-    case 'foldercreate': { const nm = (document.getElementById('newfolder').value || '').trim(); if (!nm) break; S.folders.push({name:nm, ids:[], notes:{}}); store.set('sm3-folders', S.folders); log('建立分類', nm); S.sheet = null; render(true); break; }
+    case 'foldercreate': { const nm = (document.getElementById('newfolder').value || '').trim(); if (!nm) break; S.folders.push({name:nm, ids:[], notes:{}}); store.set('sm4-folders', S.folders); log('建立分類', nm); S.sheet = null; render(true); break; }
     case 'openfolder': go('folder', {folderIdx:+t.dataset.i}); break;
-    case 'unfav': { const f = S.folders[S.folderIdx]; f.ids = f.ids.filter(x=>x!==id); store.set('sm3-folders', S.folders); log('取消收藏', placeById(id).name); render(true); break; }
+    case 'unfav': { const f = S.folders[S.folderIdx]; f.ids = f.ids.filter(x=>x!==id); store.set('sm4-folders', S.folders); log('取消收藏', placeById(id).name); render(true); break; }
     case 'reserve': S.sheet = {type:'reserve'}; log('開啟訂位'); render(true); break;
     case 'ext': log('開啟外部 App', v); S.sheet = null; render(true); toast(`（原型）這裡會開啟外部 App：${v}`, false); break;
     case 'report': S.sheet = {type:'report', kind:null, item:null, picks:[]}; log('開啟回報'); render(true); break;
@@ -837,29 +831,31 @@ app.addEventListener('click', e => {
     case 'fbpick': S.fbPick = S.fbPick.includes(v) ? S.fbPick.filter(x=>x!==v) : [...S.fbPick, v]; render(true); break;
     case 'fblater': log('回饋：稍後再說'); S.fbDone.push(S.visited); render(true); break;
     case 'fbsend': { const q = rawById(S.visited); q.updated = '剛剛'; q.source = '使用者回饋'; log('送出使用回饋', S.fbPick.join('、')); S.fbDone.push(S.visited); render(true); toast('謝謝你，已收到！這間店的資訊已經更新，能幫到下一位使用者。'); break; }
-    case 'pickloc': { const s = SUGGEST[+t.dataset.i]; S.area = s.area; S.cmp = []; S.selPin = null; S.history = []; S.screen = 'home'; S.tab = 'home'; S.view = 'list'; S.cmpOut = [];
-      if (s.area === 'gongguan') AREAS.gongguan.label = s.name; else S.locOK = true;
+    case 'pickloc': { const s = S.hits[+t.dataset.i]; if (!s) break; setArea('search', s.name, '搜尋地點', s.lat, s.lng); S.area = 'search'; S.cmp = []; S.selPin = null; S.history = []; S.screen = 'home'; S.tab = 'home'; S.view = 'list'; S.cmpOut = []; S.more = 0;
       log('選擇搜尋地點', s.name); refresh(); break; }
+    case 'pickcafe': { log('搜尋店名', (D.BY_ID.get(id)||{}).name); S.screen = 'home'; S.history = []; S.detailId = id; S.dtab = 'equip'; addSeen(id); go('detail'); break; }
+    case 'geosearch': log('地址搜尋', S.query); geoSearch(S.query.trim()); break;
+    case 'more': S.more = (S.more||30) + 30; render(true); break;
     case 'backhere': S.area = 'here'; S.cmp = []; S.selPin = null; log('回到目前位置'); refresh(); break;
-    case 'locallow': case 'onboardok': S.locOK = true; S.onboarded = true; store.set('sm3-onboarded', true); S.sheet = null; log('允許定位'); refresh(); break;
-    case 'onboardmanual': S.onboarded = true; store.set('sm3-onboarded', true); S.sheet = null; log('選擇手動輸入地點'); go('search'); break;
+    case 'locallow': case 'onboardok': S.locOK = true; S.onboarded = true; store.set('sm4-onboarded', true); S.sheet = null; log('允許定位'); locate(); refresh(); break;
+    case 'onboardmanual': S.onboarded = true; store.set('sm4-onboarded', true); S.sheet = null; log('選擇手動輸入地點'); go('search'); break;
     case 'toggleloc': S.locOK = !S.locOK; log('設定定位', S.locOK); render(true); break;
     case 'tab': S.tab = v; S.screen = 'home'; S.history = []; S.dd = null; log('底部 Tab', v); render(); break;
     case 'rtab': S.rtab = v; render(true); break;
-    case 'userecord': { const r = S.records.search[+t.dataset.i]; S.area = r.area; if (r.area==='here') S.locOK = true; S.screen = 'home'; S.tab = 'home'; S.history = []; S.view = 'list'; S.cmp = []; S.cmpOut = []; log('套用搜尋紀錄', r.name); setFilters(r.filters, '紀錄套用條件'); break; }
-    case 'delrecord': S.records.search.splice(+t.dataset.i,1); store.set('sm3-records', S.records); log('刪除搜尋紀錄'); render(true); break;
-    case 'delseen': S.records.seen.splice(+t.dataset.i,1); store.set('sm3-records', S.records); log('刪除看過的店家'); render(true); break;
+    case 'userecord': { const r = S.records.search[+t.dataset.i]; if (r.area !== 'here' && r.center) setArea('search', r.center.label, r.center.sub, r.center.lat, r.center.lng); S.area = r.area === 'here' ? 'here' : 'search'; if (r.area==='here') S.locOK = true; S.screen = 'home'; S.tab = 'home'; S.history = []; S.view = 'list'; S.cmp = []; S.cmpOut = []; log('套用搜尋紀錄', r.name); setFilters(r.filters, '紀錄套用條件'); break; }
+    case 'delrecord': S.records.search.splice(+t.dataset.i,1); store.set('sm4-records', S.records); log('刪除搜尋紀錄'); render(true); break;
+    case 'delseen': S.records.seen.splice(+t.dataset.i,1); store.set('sm4-records', S.records); log('刪除看過的店家'); render(true); break;
   }
 });
 app.addEventListener('input', e => {
   if (e.target.id === 'q'){ S.query = e.target.value; const pos = e.target.selectionStart; render(); const q = document.getElementById('q'); q.setSelectionRange(pos,pos); }
   if (S.sheet && e.target.id === 'rpttext') S.sheet.text = e.target.value;
   if (S.sheet && e.target.id === 'rptnote') S.sheet.note = e.target.value;
-  if (e.target.dataset && e.target.dataset.note){ S.folders[S.folderIdx].notes[e.target.dataset.note] = e.target.value; store.set('sm3-folders', S.folders); }
+  if (e.target.dataset && e.target.dataset.note){ S.folders[S.folderIdx].notes[e.target.dataset.note] = e.target.value; store.set('sm4-folders', S.folders); }
 });
 app.addEventListener('change', e => { if (S.tdraft && (e.target.id === 'tfrom' || e.target.id === 'tto')) S.tdraft[e.target.id === 'tfrom' ? 'from' : 'to'] = +e.target.value; if (e.target.id === 'q') log('輸入搜尋', e.target.value); if (e.target.dataset && e.target.dataset.note) log('寫收藏心得', e.target.value); });
 app.addEventListener('keydown', e => {
-  if (e.target.id === 'q' && e.key === 'Enter'){ log('按下搜尋', S.query); const first = app.querySelector('[data-a="pickloc"]'); if (first) first.click(); }
+  if (e.target.id === 'q' && e.key === 'Enter'){ log('按下搜尋', S.query); const first = app.querySelector('[data-a="pickloc"],[data-a="pickcafe"]'); if (first) first.click(); else if (S.query.trim()) geoSearch(S.query.trim()); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('g[data-a]')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true})); }
 });
 document.addEventListener('keydown', e => {
@@ -895,7 +891,7 @@ function renderTP(){
   const lg = document.getElementById('tplog'); lg.scrollTop = lg.scrollHeight;
   clearInterval(tick); if (T.running) tick = setInterval(() => { const t = document.getElementById('tptimer'); if (t) t.textContent = fmt(Date.now()-T.start); }, 500);
 }
-function hardReset(onboarded){ KEYS.forEach(k => store.del(k)); if (onboarded) store.set('sm3-onboarded', true); reset(); }
+function hardReset(onboarded){ KEYS.forEach(k => store.del(k)); if (onboarded) store.set('sm4-onboarded', true); reset(); }
 document.getElementById('tp').addEventListener('click', e => {
   if (e.target.id === 'tpx'){ toggleTP(); return; }
   const b = e.target.closest('[data-tp]'); if (!b) return;

@@ -369,3 +369,9 @@ a.extlink,a.btn{text-decoration:none;color:inherit}
 .sysnote.warn{background:#FFF8E1;border-color:#F6D881;margin-top:10px}
 .mapoff{position:absolute;left:12px;right:12px;top:12px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.mb-anim .mb-body,.mb-anim .mb-shadow,.mb-spin .mb-pin,.mb-d1,.mb-d2,.mb-d3{animation:none}}
+
+/* 地圖上方的問候與回饋卡 */
+.mapov{position:absolute;left:10px;right:10px;top:10px;z-index:4;background:rgba(255,255,255,.97);border-radius:18px;box-shadow:0 6px 20px rgba(30,35,64,.14);max-height:46%;overflow:auto}
+.mapov .hello{padding:10px 40px 8px 12px}.mapov .fb{margin:0;border:0;padding:12px}
+.mapov .scenes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.ovx{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:50%;background:var(--fill);color:var(--muted);font-size:18px;line-height:1;cursor:pointer}

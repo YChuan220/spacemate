@@ -87,7 +87,7 @@ const store = {get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e
 const KEYS = ['sm4-last','sm4-saved','sm4-onboarded','sm4-folders','sm4-records'];
 let S;
 function reset(){
-  S = {screen:'home',tab:'home',area:'here',filters:blank(),view:'list',cmpOut:[],dd:null,sortKey:'dist',selPin:null,cmp:[],cmpRows:null,detailId:null,dtab:'equip',navStep:-1,query:'',sheet:null,drawer:false,loading:false,history:[],scene:null,
+  S = {screen:'home',tab:'home',area:'here',filters:blank(),view:'map',cmpOut:[],dd:null,sortKey:'dist',selPin:null,cmp:[],cmpRows:null,detailId:null,dtab:'equip',navStep:-1,query:'',sheet:null,drawer:false,loading:false,history:[],scene:null,
     last:store.get('sm4-last'), saved:(store.get('sm4-saved')||[]).map(x => ({...x, f:normF(x.f)})), locOK:!!store.get('sm4-onboarded'), onboarded:!!store.get('sm4-onboarded'),
     folders:store.get('sm4-folders')||[{name:'讀書常去',ids:[],notes:{}},{name:'小組討論',ids:[],notes:{}}],
     records:store.get('sm4-records')||{search:[],seen:[]},
@@ -283,6 +283,11 @@ function fbHTML(){
     <div class="opts">${['插座夠用','很安靜','Wi-Fi 穩定','和照片一樣','有點吵','插座不夠','資料和現場不符'].map(o => `<button class="opt ${S.fbPick.includes(o)?'on':''}" data-a="fbpick" data-v="${o}">${o}</button>`).join('')}</div>
     <div style="display:flex;gap:8px"><button class="btn small" data-a="fblater">稍後再說</button><button class="btn primary small" data-a="fbsend" ${S.fbPick.length?'':'disabled'}>送出</button></div></div>`;
 }
+function mapTop(){
+  const fb = fbHTML(), hi = S.hideHello ? '' : helloHTML();
+  if (!fb && !hi) return '';
+  return `<div class="mapov" data-ov="top">${fb || hi}${fb ? '' : '<button class="ovx" data-a="hidehello" aria-label="收起問候">×</button>'}</div>`;
+}
 function helloHTML(){
   if (activeCount(S.filters) || !S.locOK && S.area==='here') return '';
   const items = [];
@@ -352,7 +357,7 @@ function homeHTML(){
   if (S.loading) inner = `<div class="body" id="body">${loadingHTML()}</div>`;
   else if (S.area==='here' && !S.locOK) inner = `<div class="body" id="body">${locBanner()}</div>`;
   else if (!rs.length) inner = `<div class="body" id="body">${ctx}${emptyHTML()}</div>`;
-  else if (S.view === 'map') inner = `<div class="mapview" id="mapview"><div class="mapwrap">${mapSVG({places:rs.slice(0,60), sel})}</div>
+  else if (S.view === 'map') inner = `<div class="mapview" id="mapview"><div class="mapwrap">${mapSVG({places:rs.slice(0,60), sel})}</div>${mapTop()}
       <div class="carousel" id="carousel" data-ov="sheet">${rs.slice(0,60).map((p,i) => cardHTML(p,{sel:p.id===sel,num:i+1})).join('')}</div></div>`;
   else if (S.view === 'compare') inner = `<div class="body" id="body">${ctx}${compareBody()}</div>`;
   else inner = `<div class="body" id="body">${ctx}${fbHTML()}${helloHTML()}<div class="list">${rs.slice(0, S.more||30).map((p,i) => cardHTML(p,{num:i+1})).join('')}</div>${rs.length > (S.more||30) ? `<div style="padding:0 16px"><button class="btn block" data-a="more">再顯示 30 間（共 ${rs.length} 間）</button></div>` : ''}
@@ -835,11 +840,12 @@ app.addEventListener('click', e => {
     case 'fbpick': S.fbPick = S.fbPick.includes(v) ? S.fbPick.filter(x=>x!==v) : [...S.fbPick, v]; render(true); break;
     case 'fblater': log('回饋：稍後再說'); S.fbDone.push(S.visited); render(true); break;
     case 'fbsend': { const q = rawById(S.visited); q.updated = '剛剛'; q.source = '使用者回饋'; log('送出使用回饋', S.fbPick.join('、')); S.fbDone.push(S.visited); render(true); toast('謝謝你，已收到！這間店的資訊已經更新，能幫到下一位使用者。'); break; }
-    case 'pickloc': { const s = S.hits[+t.dataset.i]; if (!s) break; setArea('search', s.name, '搜尋地點', s.lat, s.lng); S.area = 'search'; S.cmp = []; S.selPin = null; S.history = []; S.screen = 'home'; S.tab = 'home'; S.view = 'list'; S.cmpOut = []; S.more = 0;
+    case 'pickloc': { const s = S.hits[+t.dataset.i]; if (!s) break; setArea('search', s.name, '搜尋地點', s.lat, s.lng); S.area = 'search'; S.cmp = []; S.selPin = null; S.history = []; S.screen = 'home'; S.tab = 'home'; S.view = 'map'; S.cmpOut = []; S.more = 0;
       log('選擇搜尋地點', s.name); refresh(); break; }
     case 'pickcafe': { log('搜尋店名', (D.BY_ID.get(id)||{}).name); S.screen = 'home'; S.history = []; S.detailId = id; S.dtab = 'equip'; addSeen(id); go('detail'); break; }
     case 'geosearch': log('地址搜尋', S.query); geoSearch(S.query.trim()); break;
     case 'routeretry': { const p = placeById(S.detailId), r = routeFor(p); r.failed = false; fetchRoute(p); render(true); break; }
+    case 'hidehello': S.hideHello = true; render(true); break;
     case 'more': S.more = (S.more||30) + 30; render(true); break;
     case 'backhere': S.area = 'here'; S.cmp = []; S.selPin = null; log('回到目前位置'); refresh(); break;
     case 'locallow': case 'onboardok': S.locOK = true; S.onboarded = true; store.set('sm4-onboarded', true); S.sheet = null; log('允許定位'); locate(); refresh(); break;

@@ -149,8 +149,8 @@ svg{flex:none}
 .fb .hd{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700}
 .fb .opts{margin:10px 0}
 .fb .opt{min-height:36px;font-size:14px;padding:0 12px}
-.mibo{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cream);border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--dark);font-weight:700}
-.mibo.big{width:64px;height:64px;font-size:14px}
+.mibo{flex:none;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.mibo svg{display:block;overflow:visible}
 .loading{padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--muted);font-size:14px;text-align:center}
 .loaddots{display:flex;gap:6px}
 .loaddots i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:bob 1s infinite ease-in-out}
@@ -302,7 +302,7 @@ details.more[open] summary::after{content:"收合"}
 @media (min-width:900px){.snack{left:auto;right:20px;width:420px}}
 @media (prefers-reduced-motion:reduce){.snack,.snack i{animation:none}}
 .toast{position:absolute;left:50%;top:70px;transform:translateX(-50%);z-index:60;background:var(--dark);color:#fff;border-radius:14px;padding:11px 16px;font-size:14px;width:max-content;max-width:88%;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);animation:tin .18s ease-out}
-.toast .mibo{background:var(--cream);border-color:var(--cream);color:var(--dark)}
+.toast .mibo{background:#fff;border-radius:50%;padding:3px}
 @keyframes tin{from{opacity:0;transform:translate(-50%,-6px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){.toast{animation:none}.loaddots i{animation:none}.hsheet{transition:none}}
 /* test panel */
@@ -336,7 +336,7 @@ details.more[open] summary::after{content:"收合"}
 
 /* ---------- MapLibre 地圖 ---------- */
 .mlhost,.mlmap{position:absolute;inset:0}
-.mlmap.offline::after{content:"地圖底圖暫時無法載入";position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:#fff;border-radius:999px;padding:2px 10px}
+.mlmap.offline::after{display:none;content:"地圖底圖暫時無法載入";position:absolute;left:50%;top:12px;transform:translateX(-50%);font-size:12px;color:var(--muted);background:#fff;border-radius:999px;padding:2px 10px}
 .mpin{display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;cursor:pointer}
 .mpin i{font-style:normal;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--mid);border:2px solid #fff;box-shadow:0 2px 6px rgba(30,35,64,.3);display:flex;align-items:center;justify-content:center;color:#fff;font:700 11px/1 Inter,sans-serif}
 .mpin i span{transform:rotate(45deg)}
@@ -353,3 +353,19 @@ details.more[open] summary::after{content:"收合"}
 .sbar{display:inline-block;width:90px;height:6px;border-radius:3px;background:var(--fill2);margin-right:8px;vertical-align:middle;overflow:hidden}.sbar i{display:block;height:100%;background:var(--mid)}
 a.extlink,a.btn{text-decoration:none;color:inherit}
 .mlmap.loading::before{content:"地圖載入中……";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:13px;color:var(--muted);background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;pointer-events:none}
+
+/* ---------- 覓寶 Mibo ---------- */
+.mb-anim .mb-body{animation:mbfloat 3.2s ease-in-out infinite}
+.mb-anim .mb-shadow{animation:mbshadow 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes mbfloat{50%{transform:translateY(-5px)}}
+@keyframes mbshadow{50%{transform:scaleX(.85);opacity:.09}}
+.mb-spin .mb-pin{transform-box:fill-box;transform-origin:center;animation:mbspin 1.4s ease-in-out infinite}
+@keyframes mbspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.mb-d1,.mb-d2,.mb-d3{animation:mbdot 1.2s infinite}.mb-d2{animation-delay:.2s}.mb-d3{animation-delay:.4s}
+@keyframes mbdot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.sysmsg{padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}.sysmsg p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.sysnote{display:flex;align-items:center;gap:10px;background:var(--fill);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:4px 0 10px;font-size:13px;line-height:1.5}
+.sysnote small{display:block;color:var(--dim);font-size:11px}.sysnote .btn{flex:none}
+.sysnote.warn{background:#FFF8E1;border-color:#F6D881;margin-top:10px}
+.mapoff{position:absolute;left:12px;right:12px;top:12px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:14px;padding:8px 10px;font-size:12px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.mb-anim .mb-body,.mb-anim .mb-shadow,.mb-spin .mb-pin,.mb-d1,.mb-d2,.mb-d3{animation:none}}

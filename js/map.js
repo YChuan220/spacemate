@@ -39,8 +39,14 @@ function ensure(){
     map.touchZoomRotate.disableRotation();
     map.on('style.load', () => { brand(); addRoute(); ready = true; styleOK = map.getStyle().layers.length > 1; if (pending){ const p = pending; pending = null; apply(p); } });
     map.on('dataloading', () => box.classList.add('loading')); map.on('idle', () => box.classList.remove('loading'));
-    map.on('error', e => { if (!ready && !map._smFallback){ map._smFallback = true; map.setStyle(FALLBACK_STYLE); box.classList.add('offline'); } });
+    map.on('error', e => { if (!ready && !map._smFallback){ map._smFallback = true; map.setStyle(FALLBACK_STYLE); box.classList.add('offline'); offlineNote(); } });
   } catch(e){ failed = true; map = null; }
+}
+function offlineNote(){
+  if (box.querySelector('.mapoff')) return;
+  const d = document.createElement('div'); d.className = 'mapoff';
+  d.innerHTML = `<span class="mibo">${window.Mibo ? Mibo.head({face:'calm', size:30}) : ''}</span><span>地圖底圖暫時無法載入，先顯示店家的相對位置。請確認網路後重新整理。</span>`;
+  box.appendChild(d);
 }
 function addRoute(){
   if (map.getSource('route')) return;
@@ -80,7 +86,7 @@ function fallbackSVG(host, o){
   const pad = 80, x0 = Math.min(...xs)-pad, y0 = Math.min(...ys)-pad, w = Math.max(...xs)-x0+pad, h = Math.max(...ys)-y0+pad;
   host.innerHTML = `<svg class="map" viewBox="${x0} ${y0} ${Math.max(w,200)} ${Math.max(h,200)}" preserveAspectRatio="xMidYMid meet"><rect x="-1e5" y="-1e5" width="2e5" height="2e5" fill="#EEF1FA"/>
     <circle r="12" fill="#596DBD"/>${list.map((p,i) => { const [x,y] = xy(p); return `<g data-a="pin" data-id="${p.id}"><circle cx="${x}" cy="${y}" r="${o.sel===p.id?16:12}" fill="${o.sel===p.id?'#39457A':'#596DBD'}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="#fff">${o.dest?'':i+1}</text></g>`; }).join('')}</svg>
-    <span class="osm">地圖底圖無法載入，只顯示相對位置</span>`;
+    <div class="mapoff"><span class="mibo">${window.Mibo ? Mibo.head({face:'calm', size:30}) : ''}</span><span>這台裝置無法顯示互動地圖，先顯示店家的相對位置。</span></div>`;
 }
 window.MapView = {
   get map(){ return map; },

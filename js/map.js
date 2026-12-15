@@ -38,6 +38,7 @@ function ensure(){
       dragRotate:false, pitchWithRotate:false, cooperativeGestures:false});
     map.touchZoomRotate.disableRotation();
     map.on('style.load', () => { brand(); addRoute(); ready = true; styleOK = map.getStyle().layers.length > 1; if (pending){ const p = pending; pending = null; apply(p); } });
+    map.on('dataloading', () => box.classList.add('loading')); map.on('idle', () => box.classList.remove('loading'));
     map.on('error', e => { if (!ready && !map._smFallback){ map._smFallback = true; map.setStyle(FALLBACK_STYLE); box.classList.add('offline'); } });
   } catch(e){ failed = true; map = null; }
 }

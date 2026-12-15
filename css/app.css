@@ -352,3 +352,4 @@ details.more[open] summary::after{content:"收合"}
 .mibo.sm{width:24px;height:24px;font-size:0;display:flex;align-items:center;justify-content:center}
 .sbar{display:inline-block;width:90px;height:6px;border-radius:3px;background:var(--fill2);margin-right:8px;vertical-align:middle;overflow:hidden}.sbar i{display:block;height:100%;background:var(--mid)}
 a.extlink,a.btn{text-decoration:none;color:inherit}
+.mlmap.loading::before{content:"地圖載入中……";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font-size:13px;color:var(--muted);background:rgba(255,255,255,.9);border-radius:999px;padding:4px 12px;pointer-events:none}

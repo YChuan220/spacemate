@@ -24,7 +24,7 @@ const FD = {
   group:{label:'同行人數',opts:[[1,'1 人','user'],[4,'2–4 人','people'],[5,'5 人以上','people']]},
   walk:{label:'步行範圍',opts:[[5,'步行 5 分鐘內'],[10,'步行 10 分鐘內'],[15,'步行 15 分鐘內']]},
   type:{label:'場所類型',multi:true,opts:TYPES.map(t=>[t,t])},
-  price:{label:'價位',hint:'依 Cafe Nomad 社群「便宜程度」評分換算',opts:[[1,'$ 平價'],[2,'$$ 以內'],[3,'$$$ 以內']]},
+  price:{label:'低消',hint:'依 Cafe Nomad 社群「便宜程度」評分推估',opts:[[1,'150 元以下'],[2,'300 元以下'],[3,'500 元以下']]},
   time:{label:'想去的時段',opts:[['now','現在營業中']]},
   reviews:{label:'評論數',hint:'評論數為示意數據',opts:[[50,'50 則以上'],[100,'100 則以上'],[200,'200 則以上']]}
 };
@@ -65,7 +65,7 @@ function summary(f){
 }
 const sameF = (a,b) => JSON.stringify(normF(a)) === JSON.stringify(normF(b));
 const clone = o => JSON.parse(JSON.stringify(o));
-const priceText = p => p.lvl ? '$'.repeat(p.lvl) : '價位未知';
+const priceText = p => p.lvl ? `低消\u00a0${[150,300,500][p.lvl-1]}\u00a0元內` : '低消未知';
 const avgText = p => priceText(p);
 const distText = p => p.dist >= 1000 ? (p.dist/1000).toFixed(1)+' km' : p.dist+' m';
 const limitText = p => p.limit === 0 ? '不限時' : p.limit === -1 ? '看情況限時' : p.limit === null ? '限時未知' : '有限時';
@@ -94,7 +94,7 @@ function reset(){
     visited:null,fbDone:[],fbPick:[],folderIdx:null,rtab:'search',lastKeys:[]};
   if (!S.onboarded) S.sheet = {type:'onboard'};
 }
-const ROWS = [['dist','距離'],['price','價位'],['outlet','插座'],['wifi','Wi-Fi'],['seat','座位狀況'],['noise','安靜程度'],['talk','討論／通話'],['limit','停留時間'],['group','人數'],['hours','營業時間'],['reserve','訂位'],['rating','評價'],['updated','資料更新']];
+const ROWS = [['dist','距離'],['price','低消'],['outlet','插座'],['wifi','Wi-Fi'],['seat','座位狀況'],['noise','安靜程度'],['talk','討論／通話'],['limit','停留時間'],['group','人數'],['hours','營業時間'],['reserve','訂位'],['rating','評價'],['updated','資料更新']];
 const curArea = () => AREAS[S.area];
 const rawById = id => { const p = curArea().places.find(p => p.id === id); if (p) return p; const c = D.BY_ID.get(id); return c ? D.toPlace(c, curArea()) : null; };
 const placeById = id => { const p = rawById(id); return p ? {...p, area:curArea()} : null; };
@@ -103,7 +103,7 @@ function results(){
   const rs = curArea().places.filter(p => match(p, S.filters)).map(p => ({...p, area:curArea()}));
   return sortList(rs);
 }
-const SORTS = [['dist','距離：近到遠','依距離'],['open','營業中優先','營業中優先'],['price','價位：低到高','價位低到高'],['price-d','價位：高到低','價位高到低'],['rating','評價：高到低','評價高到低'],['rating-a','評價：低到高','評價低到高'],['reviews','評論數：多到少','評論多到少']];
+const SORTS = [['dist','距離：近到遠','依距離'],['open','營業中優先','營業中優先'],['price','低消：低到高','低消低到高'],['price-d','低消：高到低','低消高到低'],['rating','評價：高到低','評價高到低'],['rating-a','評價：低到高','評價低到高'],['reviews','評論數：多到少','評論多到少']];
 function sortList(rs){
   const k = S.sortKey, pr = (a,b) => avgPrice(a)-avgPrice(b);
   const f = {price:pr, 'price-d':(a,b)=>pr(b,a), rating:(a,b)=>(b.rating||0)-(a.rating||0), 'rating-a':(a,b)=>(a.rating||9)-(b.rating||9), reviews:(a,b)=>b.reviews-a.reviews,
@@ -293,7 +293,7 @@ function locBanner(){
   return `<div class="banner"><div class="hd"><span class="mibo">覓寶</span><span>還沒取得你的定位權限，暫時無法搜尋附近場所。<br>你可以開啟定位，或手動輸入地點喔！</span></div>
     <div style="display:flex;gap:8px"><button class="btn small primary" data-a="locallow">開啟定位</button><button class="btn small" data-a="search">手動輸入地點</button></div></div>`;
 }
-const CHIP_ORDER = [['walk','步行範圍'],['time','營業時間'],['equip:outlet','插座','plug'],['limit','停留時間'],['price','價位'],['equip:wifi','Wi-Fi','wifi'],['env','環境'],['group','人數'],['reviews','評論數']];
+const CHIP_ORDER = [['walk','步行範圍'],['time','營業時間'],['equip:outlet','插座','plug'],['limit','停留時間'],['price','低消'],['equip:wifi','Wi-Fi','wifi'],['env','環境'],['group','人數'],['reviews','評論數']];
 function chipText(k, lab){
   const f = S.filters, F = FD[k];
   if (!isSet(f,k)) return lab;
@@ -372,7 +372,7 @@ function altsFor(p){
   const key = q => (q.outlet==='yes'||q.outlet==='some') + (q.wifi===true) + (q.limit===0) + (q.talk===p.talk) + ((q.noise==='熱鬧')===(p.noise==='熱鬧'));
   return p.area.places.filter(q => q.id!==p.id && openAt(q,NOW_MIN) && !isFull(q)).map(q => ({q, sc:key(q)})).sort((a,b) => b.sc-a.sc || a.q.dist-b.q.dist).slice(0,3).map(x => ({...x.q, area:p.area}));
 }
-const PEND = {hours:'營業時間',price:'價位',outlet:'插座',wifi:'Wi-Fi',limit:'停留時間',seat:'座位',photo:'照片',other:'其他'};
+const PEND = {hours:'營業時間',price:'低消',outlet:'插座',wifi:'Wi-Fi',limit:'停留時間',seat:'座位',photo:'照片',other:'其他'};
 function detailHTML(){
   const p = placeById(S.detailId); if (!p) return homeHTML();
   const fav = isFav(p.id);
@@ -394,7 +394,7 @@ function detailHTML(){
       <div class="note" style="margin-top:8px">插座、Wi-Fi、安靜程度、停留時間來自 Cafe Nomad 社群資料。座位人數為示意數據；可容納超過 20 人才標示「可討論／通話」。</div></div>
     <div class="dsec"><h3>Cafe Nomad 社群評分</h3>${p.rating ? `<dl class="rows">${sc('wifi','Wi-Fi 穩定')}${sc('quiet','安靜程度')}${sc('seat','通常有位')}${sc('tasty','咖啡好喝')}${sc('cheap','價格便宜')}${sc('music','裝潢音樂')}</dl>` : '<div class="note">這間店還沒有社群評分。</div>'}</div>`;
   if (S.dtab === 'basic') tab = `<div class="dsec"><dl class="rows">
-      <div class="row"><dt>價位</dt><dd>${priceText(p)}<div class="note">依社群「便宜程度」評分換算</div></dd></div>
+      <div class="row"><dt>低消</dt><dd>${priceText(p)}<div class="note">依 Cafe Nomad 社群「便宜程度」評分推估，實際以店家規定為準</div></dd></div>
       <div class="row"><dt>營業時間</dt><dd>每日 ${p.open}–${p.close} ${DEMO}${p.ot?`<div class="note">店家公告：${esc(p.ot)}</div>`:''}<div class="note">營業時間為示意，出發前請以店家公告為準。</div></dd></div>
       <div class="row"><dt>交通</dt><dd>${esc(p.trans||'—')}</dd></div>
       <div class="row"><dt>訂位</dt><dd>請洽店家</dd></div>

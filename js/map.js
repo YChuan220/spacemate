@@ -23,7 +23,8 @@ function brand(){
       set(id,'line-color', /casing|outline/.test(id) ? (/motorway|trunk|primary|major/.test(id) ? C.major : C.casing) : C.road);
     else if (t === 'symbol'){
       if (/poi/.test(id)) { try { map.setLayoutProperty(id,'visibility','none'); } catch(e){} }
-      else { set(id,'text-color',C.text); set(id,'text-halo-color',C.bg); }
+      else { set(id,'text-color',C.text); set(id,'text-halo-color',C.bg);
+        if (l.layout && l.layout['text-field']) { try { map.setLayoutProperty(id,'text-field',['coalesce',['get','name:zh-Hant'],['get','name:zh'],['get','name']]); } catch(e){} } }
     }
   }
 }
@@ -63,7 +64,7 @@ function apply(o){
   list.forEach((p,i) => markers.push(new maplibregl.Marker({element:pinEl(p,i,o), anchor:'bottom'}).setLngLat([p.lng,p.lat]).addTo(map)));
   const src = map.getSource('route');
   if (src) src.setData({type:'FeatureCollection', features: o.route ? [{type:'Feature', geometry:{type:'LineString', coordinates:o.route}, properties:{}}] : []});
-  const pts = [[o.center[1],o.center[0]], ...(o.dest || o.fitAll ? list : list.slice(0, 12)).map(p => [p.lng,p.lat]), ...(o.route || [])];
+  const pts = [[o.center[1],o.center[0]], ...(o.dest || o.fitAll ? list : list.slice(0, 6)).map(p => [p.lng,p.lat]), ...(o.route || [])];
   if (o.sel && !o.dest){ const s = list.find(p => p.id === o.sel); if (s) pts.push([s.lng,s.lat]); }
   const bb = pts.reduce((b,[x,y]) => [Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)], [180,90,-180,-90]);
   const pad = o.pad || {top:60, bottom:60, left:40, right:40};
@@ -80,6 +81,7 @@ function fallbackSVG(host, o){
     <span class="osm">地圖底圖無法載入，只顯示相對位置</span>`;
 }
 window.MapView = {
+  get map(){ return map; },
   mount(host, o){
     ensure();
     if (failed || !map){ fallbackSVG(host, o); return; }

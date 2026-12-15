@@ -27,6 +27,18 @@ const CAFE = window.CAFES.map(r => {
     keep.set(k, prev); }
   const kept = new Set([...keep.values()].flat()); for (let i = CAFE.length-1; i >= 0; i--) if (!kept.has(CAFE[i])) CAFE.splice(i,1); }
 const BY_ID = new Map(CAFE.map(c => [c.id, c]));
+/* 示意照片分配：附近店家盡量不要用到同一張。依座標分格，每間店避開最近 39 間已分配店家的照片。 */
+const NPHOTO = 40, PHOTO = new Map();
+{ const cell = c => Math.floor(c.lat/0.006) + ',' + Math.floor(c.lng/0.006), grid = new Map();
+  for (const c of [...CAFE].sort((a,b) => a.lat - b.lat || a.lng - b.lng)){
+    const [gy, gx] = [Math.floor(c.lat/0.006), Math.floor(c.lng/0.006)], near = [];
+    for (let dy=-3; dy<=3; dy++) for (let dx=-3; dx<=3; dx++) for (const o of (grid.get((gy+dy)+','+(gx+dx)) || [])) near.push(o);
+    near.sort((a,b) => (a.lat-c.lat)**2 + (a.lng-c.lng)**2 - ((b.lat-c.lat)**2 + (b.lng-c.lng)**2));
+    const used = new Set(near.slice(0, NPHOTO-1).map(o => PHOTO.get(o.id)));
+    const start = hash(c.id+'ph') % NPHOTO; let k = 0; while (k < NPHOTO && used.has((start+k) % NPHOTO)) k++;
+    PHOTO.set(c.id, (start + (k < NPHOTO ? k : 0)) % NPHOTO);
+    const key = cell(c); if (!grid.has(key)) grid.set(key, []); grid.get(key).push(c);
+  } }
 
 function toPlace(c, a){
   const dist = Math.round(meters([a.lat,a.lng],[c.lat,c.lng]) * 1.25 / 10) * 10;
@@ -51,7 +63,7 @@ function toPlace(c, a){
     reviews: 5 + Math.floor(rnd(c.id,'n') * 300), revs, utags: tags,
     seats: cap, now, busy: now >= cap ? '客滿' : ratio >= .75 ? '人多' : ratio >= .4 ? '普通' : '人少', busyLive:false, liveSrc:'示意數據（隨機產生）',
     reserve:false, pending:{}, updated:'Cafe Nomad', source:'Cafe Nomad 社群資料',
-    photo:'assets/photos/p' + String(1 + hash(c.id+'ph') % 10).padStart(2,'0') + '.jpg',
+    photo:'assets/photos/p' + String(1 + PHOTO.get(c.id)).padStart(2,'0') + '.jpg',
     gmaps:'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.name + ' ' + c.addr)
   };
 }

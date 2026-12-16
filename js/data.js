@@ -98,5 +98,5 @@ function searchIndex(q){
   const cafes = CAFE.filter(c => c.name.toLowerCase().includes(low)).slice(0, 8);
   return {places, cafes};
 }
-window.SMDATA = {CAFE, BY_ID, toPlace, makeArea, searchIndex, meters, DEFAULT_CENTER, STATIONS, LANDMARKS};
+window.SMDATA = {CAFE, BY_ID, toPlace, makeArea, searchIndex, meters, hash, DEFAULT_CENTER, STATIONS, LANDMARKS};
 }

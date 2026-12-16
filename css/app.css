@@ -376,3 +376,50 @@ a.extlink,a.btn{text-decoration:none;color:inherit}
 
 .demoimg{position:absolute;right:4px;bottom:4px;font-style:normal;font-size:9px;line-height:1;color:#fff;background:rgba(30,35,64,.6);border-radius:4px;padding:2px 4px}
 .hero .demoimg{left:12px;right:auto;top:12px;bottom:auto;font-size:11px;padding:3px 7px}
+/* 導航：地圖控制、即時定位點、步驟清單（下一步按鈕固定在底部） */
+.navctl{position:absolute;right:12px;top:112px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.mctl{width:42px;height:42px;border-radius:12px;background:var(--surface);color:var(--dark);border:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px -6px rgba(0,0,0,.45);cursor:pointer}
+.mctl.on{background:var(--dark);color:#fff}
+.mctl:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.mlive{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.mlive i{position:relative;width:18px;height:18px;border-radius:50%;background:#2F6BFF;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.mlive i::after{content:"";position:absolute;inset:-12px;border-radius:50%;background:rgba(47,107,255,.22);animation:livepulse 2s ease-out infinite}
+.mlive.rough i::after{inset:-22px;background:rgba(47,107,255,.14)}
+.mlive b{margin-top:6px;font-size:11px;color:#fff;background:#2F6BFF;border-radius:999px;padding:0 7px}
+@keyframes livepulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+@media (prefers-reduced-motion: reduce){.mlive i::after{animation:none}}
+.navsheet{display:flex;flex-direction:column;overflow:hidden}
+.navsheet.going{max-height:46%}
+.nshead{flex:none}
+.nstitle{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.navsheet .steps{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:6px 0 0}
+.steps li.done .no{border-color:var(--line);color:var(--dim)}
+.nsfoot{flex:none;padding-top:10px;border-top:1px solid var(--line2);background:var(--surface)}
+@media (min-width: 900px){ .navctl{right:412px} .navsheet.going{max-height:none} }
+.pickq{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:12px;padding:0 12px;min-height:44px;margin-bottom:6px}
+.pickq svg{width:18px;height:18px;color:var(--muted);flex:none}
+.pickq input{flex:1;border:0;background:none;font:inherit;font-size:15px;outline:none;min-height:44px}
+.picklist{max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
+.picklist .cmprow[hidden]{display:none}
+/* 評價：摘要、篩選、排序 */
+.rvsum{display:flex;gap:16px;align-items:center}
+.rvavg{display:flex;flex-direction:column;align-items:center;min-width:84px}
+.rvavg b{font-size:34px;line-height:1;color:var(--dark)}
+.rvavg small{font-size:12px;color:var(--muted);margin-top:2px}
+.stars{color:#E0A100;letter-spacing:1px;font-size:13px;white-space:nowrap}.stars i{font-style:normal;color:var(--line)}
+.rvbars{flex:1;display:grid;gap:3px}
+.rvbars div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.rvbars span:first-child{width:10px;text-align:right}.rvbars span:last-child{width:18px}
+.rvbars i{flex:1;height:7px;border-radius:4px;background:var(--fill);overflow:hidden}.rvbars u{display:block;height:100%;background:var(--mid);border-radius:4px}
+.rvctl{display:flex;align-items:center;gap:8px;margin-top:6px}
+.rvctl .lb{flex:none;font-size:12px;color:var(--muted);width:28px}
+.chiprow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow .chip{flex:none}.chiprow .chip small{margin-left:4px;opacity:.7;font-size:11px}
+.rvcount{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--muted)}
+.rvcount .btn{min-height:30px}
+.rev .rvb{flex:1}.rvh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.rvh small{color:var(--muted);font-size:12px;margin-left:auto}
+.rev .rvb p{margin:4px 0 6px}
+.rvt{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.rvt span{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--muted)}
+.rvt small{font-size:11px;color:var(--dim);margin-left:auto}
